@@ -29,13 +29,14 @@ Fotoğrafların arasına **1-2 kısa video** da koyabilirsin: konser, deniz, do�
 ```
 Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın. Aralarında video varsa canlı oynasın.
 
-1. https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
-2. Başlamadan önce bana tek mesajda seçenekleriyle sor: hangi versiyonu istediğimi (yatay 4:3, tam ekran 9:16 ya da 12 fotoğraflı 12 ay) ve hangi şarkıya göre kesileceğini.
-3. Fotoğraflarıma tek tek bak. Hangisinin hangisinin içinde nereye geleceğini kısa bir liste olarak yaz ve onayımı bekle.
-4. Önce kareleri yan yana göster. Beğenirsem videoyu indirebileceğim sessiz bir MP4 olarak ver.
+https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
+
+Bana yalnızca hangi versiyonu istediğimi sor: yatay 4:3, tam ekran 9:16 ya da 12 fotoğraflı 12 ay. Sonra başka soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
 
 Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
 ```
+
+Claude yalnızca hangi versiyonu istediğini sorar, sonra videoyu verir.
 
 Claude repoyu indiremediğini söylerse [2026-wrapped.zip dosyasını indirip](https://github.com/samasarvii/2026-wrapped/raw/main/2026-wrapped.zip) sohbete ekle.
 

@@ -20,27 +20,31 @@ Windows'ta `python3` yerine `python -X utf8` yaz. Sistem "externally managed" ha
 Kurulumu `ornek/plan.json` ile `video` komutunu çalıştırarak sınayabilirsin (yaklaşık 8 sn'lik video çıkmalı).
 Fotoğraflar sohbette yalnızca görüntü olarak duruyor ve dosya olarak bulunmuyorsa kişiden dosya olarak tekrar eklemesini iste.
 
-## Önce sor
+## Tek soru sor, sonra videoyu ver
 
-Fotoğraflara bakmadan önce şu iki soruyu **tek mesajda**, seçenekleriyle sor. Cevaplanmayanlarda ilk seçeneği kullan.
+Kişi versiyonu zaten yazdıysa hiçbir şey sorma. Yazmadıysa kısa tek mesaj at, başka soru ekleme:
 
-1. **Hangi versiyon?**
-   1) **Yatay 4:3, aysız.** Solda "my 2026", sağda "wrapped". 6-12 fotoğraf: `"boyut":"4:3"`
-   2) **Tam ekran 9:16, aysız.** Aynı yazılar. 6-12 fotoğraf: `"boyut":"9:16"`
-   3) **12 ay.** Her fotoğrafta ayının adı da yazar. Tam 12 fotoğraf gerekir. Varsayılan boyut 4:3, isterse 9:16
-2. **Şarkı?**
-   a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":3`
-   b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1,2-1,5 saniye sürecek `vurus` değerini seç
+> Hangisi olsun? **1)** Yatay 4:3 **2)** Tam ekran 9:16 **3)** 12 ay (12 fotoğraf ister)
+
+1. **Yatay 4:3, aysız.** 6-12 fotoğraf: `"boyut":"4:3"`
+2. **Tam ekran 9:16, aysız.** 6-12 fotoğraf: `"boyut":"9:16"`
+3. **12 ay.** Her fotoğrafta ayının adı da yazar. Varsayılan boyut 4:3, isterse 9:16
+
+Cevap gelince **video bitene kadar durma**. Yerleşim, sıra, ay, kadraj, kareler ya da kurulum için onay isteme; kararı sen ver, kontrolü sen yap. Ara mesajların en çok bir cümle olsun. Kişi beğenmediği yeri videoyu görünce söyler.
+Yalnızca video hiç yapılamıyorsa dur: fotoğraf dosya olarak gelmemişse, repo ya da kurulum çalışmıyorsa, 12 ay versiyonunda fotoğraf eksikse.
+Altıdan az fotoğraf varsa da sormadan yap; daha çok fotoğrafla daha uzun olacağını sonda söyle.
+
+**Şarkıyı sorma.** Kişi şarkı yazmadıysa Vintage Vuitton (earfzilla) ritmini kullan: `"bpm":126.5,"vurus":3`. Başka şarkı yazdıysa temposunu biliyorsan ona göre ayarla, her fotoğraf 1,2-1,5 saniye sürsün. Temposunu bilmiyorsan 126.5 ile yap ve bunu sonda söyle.
 
 Üçünde de `"hareket":"film","yazi":"yan","baslik":["my 2026","wrapped"]`. Kişi kendiliğinden isterse başka boyut (`3:4`, `4:5`, `1:1`, `16:9`), siyah dikey çerçeve, başka yazı tarzı ya da Türkçe ay da olur.
-Fotoğrafların çoğu dikeyse 4:3 kesimde baş ve ayak gidebilir. Bunu söyle ve 9:16 öner.
+Fotoğrafların çoğu dikeyse 4:3 kesimde baş ve ayak gidebilir. Kişi 4:3 seçtiyse yine 4:3 yap, `odak` ile yüzleri koru ve 9:16'nın da olabileceğini sonda söyle.
 
 ### 12 ay versiyonu
 
-Her fotoğrafın ayını tek tek sorma. Şöyle sor: "Fotoğrafları attığın sıraya göre aylara ayırıyorum: ilki ocak, sonuncusu aralık. Yoksa her fotoğrafın ayını sen mi söylemek istersin?" Cevap gelmezse sıraya göre ayır.
+Ayları sorma: ilk fotoğraf ocak, sonuncusu aralık. Kişi ayları kendisi yazdıysa ona uy. Sırayı videoyla birlikte sonda yaz, yanlış varsa söylesin.
 Fotoğraflara `"ay":"january"` gibi İngilizce ve küçük harfle yaz.
 12'den az fotoğraf varsa bu videoyu yapma, ay atlama ve aynı fotoğrafı iki kez kullanma. Kaç fotoğraf eksik olduğunu söyle: "Bu versiyon için 12 fotoğraf lazım, 3 tane eksik. Hangi aylar eksikse onları at, ya da elindekilerle aysız versiyonu yapayım."
-12'den fazla fotoğraf varsa hangilerinin çıkacağını kişiye sor.
+12'den fazla fotoğraf varsa birbirine en çok benzeyenleri çıkar ve hangilerini çıkardığını sonda söyle.
 
 ## Çalışma sırası
 
@@ -63,15 +67,14 @@ Köşelerin içinde önde duran kol, saç, yaprak olmasın; varsa `ortu` ekle.
 
 **2. Sırala.** Fotoğrafları kişinin attığı sırada kullan, sırayı kendin değiştirme. Klasör verdiyse dosya adı sırasını al.
 12 ay versiyonunda ilk fotoğraf ocak, sonuncu aralıktır. Kişi ayları kendisi söylerse fotoğrafları o aylara göre diz. Diğer versiyonlarda `ay` yazma.
-Sırayı kişiye kısa bir liste olarak göster ("1. ocak: kafe, 2. şubat: konser") ve onayını al; ay yanlışsa söylesin, düzelt.
 
 **3. Yerleri işaretle.** `plan.json` yaz. Kart için merkezi ve genişliği, yüzey için dört köşeyi ver. `izgara` çıktısından dört köşeyi oku, `yakin` ile bak: solda çizdiğin çerçeve, sağda sonuç.
 Fotoğraf yüzeyden taşmayana kadar düzelt. Çoğu yüzey iki üç deneme ister, atlama.
 
-**4. Göster.** `kare` ile bütün fotoğrafları yan yana çıkar, kişiye göster, düzeltmelerini al.
+**4. Kendin kontrol et.** `kare` ile bütün fotoğrafları yan yana çıkar ve bak; kişiye gösterip onay bekleme. Yüz kapanmış mı, yazı bir yüzün üstünde mi, fotoğraf yüzeyden taşmış mı, dar yüzeyde yüz kesilmiş mi? Varsa düzelt, tekrar bak.
 
 **5. Teslim et.** `video` çalıştır. Videodan birkaç ara kare çıkarıp kendin bak, sonra dosyayı ver.
-Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şarkıyı paylaşırken Instagram'da ekleyeceğini söyle.
+Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Yanına 2-3 cümle yaz: hangi fotoğraf nerede, beğenmediği yeri söyleyebilir. Kişiye şarkıyı paylaşırken Instagram'da ekleyeceğini söyle.
 
 ## plan.json
 
