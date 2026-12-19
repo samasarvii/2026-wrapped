@@ -17,7 +17,7 @@ python3 -m pip install opencv-python-headless numpy pillow pillow-heif imageio-f
 ```
 
 Windows'ta `python3` yerine `python -X utf8` yaz. Sistem "externally managed" hatası verirse bir venv aç ve oraya kur.
-Kurulumu `ornek/plan.json` ile `video` komutunu çalıştırarak sınayabilirsin (yaklaşık 7 sn'lik video çıkmalı).
+Kurulumu `ornek/plan.json` ile `video` komutunu çalıştırarak sınayabilirsin (yaklaşık 8 sn'lik video çıkmalı).
 Fotoğraflar sohbette yalnızca görüntü olarak duruyor ve dosya olarak bulunmuyorsa kişiden dosya olarak tekrar eklemesini iste.
 
 ## Önce sor
@@ -25,26 +25,28 @@ Fotoğraflar sohbette yalnızca görüntü olarak duruyor ve dosya olarak bulunm
 Fotoğraflara bakmadan önce şu dört soruyu **tek mesajda**, seçenekleriyle sor. Cevaplanmayanlarda ilk seçeneği kullan.
 
 1. **Boyut?**
-   a) Yatay fotoğraf, siyah dikey çerçeve içinde: `"boyut":"4:3","cerceve":"9:16"`
+   a) Yatay 4:3, klasik fotoğraf oranı: `"boyut":"4:3"`
    b) Tam ekran dikey: `"boyut":"9:16"`
-   c) Gönderi: `"4:5"`, kare `"1:1"`, yatay `"16:9"` ya da `"4:3"` (çerçevesiz)
+   c) 4:3 ama siyah dikey çerçeve içinde (Story ve TikTok için): `"boyut":"4:3","cerceve":"9:16"`
+   d) Gönderi `"4:5"`, kare `"1:1"`, geniş `"16:9"`
 2. **Yazı?**
-   a) Ortada küçük "2026 wrapped": `"yazi":"kucuk"`
-   b) Açılışta büyük başlık: `"yazi":"buyuk"`
-   c) Kendi yazısı ya da hiç yazı yok (`baslik` yazma)
-3. **Ay adları yazsın mı?** a) Evet b) Hayır
+   a) Solda "my 2026", sağda "wrapped", ince yazı: `"yazi":"yan"`
+   b) Ortada küçük daktilo yazısı: `"yazi":"kucuk"`
+   c) Açılışta büyük başlık: `"yazi":"buyuk"`
+   d) Kendi yazısı ya da hiç yazı yok (`baslik` yazma)
+3. **Ay adları yazsın mı?** a) Hayır b) Evet (`yan` yazıda sağ tarafta ay durur)
 4. **Şarkı?**
-   a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":2.5`
-   b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1-1,3 saniye sürecek `vurus` değerini seç
+   a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":3`
+   b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1,2-1,5 saniye sürecek `vurus` değerini seç
 
 Fotoğrafların çoğu dikey çekilmişse 4:3 kesimde baş ve ayak gidebilir. Bunu söyle ve 9:16 ya da 3:4 öner.
 
 ## Çalışma sırası
 
 **1. Tanı.** Her fotoğrafı tek tek aç. İki şeyi not et: kimin yüzü nerede, ve karede başka bir fotoğrafın durabileceği bir yer var mı.
-En kolayı **düz kart** (`kart`): önceki fotoğrafı duvar, masa, koyu kıyafet gibi sakin bir yere küçük bir fotoğraf olarak koy. Genişliği %15-30, hiçbir yüzü kapatmasın. Her fotoğrafta çalışır.
+En kolayı **düz kart** (`kart`): önceki fotoğrafı duvar, masa, koyu kıyafet gibi sakin bir yere küçük bir fotoğraf olarak koy. Genişliği hep %18 olsun ki kamera her geçişte aynı hızda açılsın. Hiçbir yüzü ve ortadaki yazı çizgisini kapatmasın, arkasıyla aynı renkte olup kaybolmasın. Yerini değiştir: bir sağ üst, bir sol alt. Her fotoğrafta çalışır.
 Karede düz bir yüzey varsa onu da kullanabilirsin (`yuzey`): açık ya da kapalı ekran, ayna, pencere, gözlük camı, çerçeve, afiş, kitap sayfası, baskılı tişört, masadaki kâğıt.
-Yandan görünen ekranı ve bomboş duvarı kullanma, yapıştırılmış gibi durur. Yer bulamadığın fotoğrafı açılışa koymayı dene; olmuyorsa kişiye söyle.
+Yandan görünen ekranı yüzey olarak kullanma, yapıştırılmış gibi durur; orada düz kart seç.
 
 **2. Sırala.** Açılış: yüzün en net ve en canlı olduğu kare (buna yüzey gerekmez). Kapanış: en ferah kare.
 Her fotoğrafın ayını belirle: önce dosyadaki çekim tarihine bak, yoksa kişiye sor. Ay uydurma, bilinmiyorsa etiketi koyma.
@@ -67,14 +69,14 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 | --- | --- |
 | `boyut` | Fotoğrafların oranı: `9:16`, `4:5`, `3:4`, `1:1`, `4:3`, `16:9` |
 | `cerceve` | Verilirse fotoğraf bu boyutta siyah karenin ortasında durur (`9:16`) |
-| `hareket` | `akici` (varsayılan seçimin bu olsun: hiç durmaz, yumuşak hızlanıp yavaşlar) ya da `sicrama` (sert sıçrar, durur) |
-| `yazi` | `kucuk`: ortada sabit daktilo yazısı, ay altında. `buyuk`: açılışta büyük başlık, ay köşede etikette |
+| `hareket` | `film` (bunu seç: hızlı çıkar, yumuşak oturur, kısa durur), `akici` (hiç durmaz) ya da `sicrama` (sert sıçrar) |
+| `yazi` | `yan`: solda ve sağda ince sabit yazı. `kucuk`: ortada sabit daktilo yazısı, ay altında. `buyuk`: açılışta büyük başlık, ay köşede etikette |
 | `renk` | `dogal`, `flas` (gece fotoğrafları), `acik` (gündüz, yumuşak) |
-| `baslik` | Küçük yazıda `"2026 wrapped"`, büyük başlıkta `["2026", "Wrapped"]` |
-| `baslik_y` | Yazının üstten yüzdesi: küçükte 50, büyükte 9. Yüze gelirse değiştir |
+| `baslik` | Yan yazıda `["my 2026", "wrapped"]`, küçük yazıda `"2026 wrapped"`, büyük başlıkta `["2026", "Wrapped"]` |
+| `baslik_y` | Yazının üstten yüzdesi: yan ve küçükte 50, büyükte 9. Yüze gelirse değiştir |
 | `ay_yer` | Büyük başlıkta ay etiketinin yeri, soldan ve üstten % (`[7, 62]`). Fotoğrafın içine de yazılabilir |
 | `bpm`, `vurus` | Şarkının temposu ve kaç vuruşta bir yeni fotoğraf geldiği. 120 ve 2: saniyede bir |
-| `adim` | Bir geçişteki adım sayısı: `akici` 13, `sicrama` 5. `sicrama`da `adim_kare` her adımın süresidir (3) |
+| `adim` | Bir geçişteki adım sayısı: `akici` 13, `sicrama` 5 (`film`de sabittir). `sicrama`da `adim_kare` her adımın süresidir (3) |
 | `son_bekle` | Son fotoğrafta durulan saniye |
 | `muzik`, `muzik_bas` | Kişinin verdiği ses dosyası ve başlangıç saniyesi; ayrıca sesli kopya çıkar |
 

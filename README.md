@@ -1,6 +1,6 @@
 # 2026 Wrapped
 
-![Örgü sahneler sırayla birbirinin içinden çıkıyor, ortada küçük 2026 wrapped yazısı ve ay adı var.](assets/ornek.gif)
+![Örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped yazıyor.](assets/ornek.gif)
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
@@ -53,6 +53,8 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 > Gece fotoğrafları çok, flaş görünümü yap.
 
 > Tam ekran dikey olanını da ver.
+
+> Sağda ay adları yazsın.
 
 ## Müzik
 

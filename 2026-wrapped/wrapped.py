@@ -222,6 +222,22 @@ def sigdir(d, yazi, ad, boy, en):
 def yazi_kati(plan, i, W, H):
     """i. fotonun ustune gelecek yazi (RGBA) ya da None. Acilista baslik, her fotoda ay etiketi."""
     f, baslik = plan["fotolar"][i], plan.get("baslik")
+    if plan.get("yazi") == "yan":  # solda ve sagda ince, sabit yazi; ay varsa sagda ay durur
+        p = list(baslik) if isinstance(baslik, list) else [baslik or ""]
+        sol, sag = (" ".join(p).strip(), f["ay"]) if f.get("ay") else (p + [""])[:2]
+        if not (sol or sag):
+            return None
+        kat, golge = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        boy, y = W * (0.04 if W >= H else 0.045), H * plan.get("baslik_y", 50) / 100
+        for x, m, yer in ((W * 0.055, sol, "lm"), (W * 0.945, sag, "rm")):
+            fn = sigdir(ImageDraw.Draw(kat), m, "Inter-Duz", boy, W * 0.42) if m else None
+            if m:
+                ImageDraw.Draw(golge).text((x, y), m, font=fn, anchor=yer, fill=(0, 0, 0, 150))
+                ImageDraw.Draw(kat).text((x, y), m, font=fn, anchor=yer, fill=(255, 255, 255, 255))
+        golge = golge.filter(ImageFilter.GaussianBlur(boy * 0.16))
+        golge.alpha_composite(kat)
+        k = np.array(golge).astype(np.float32)
+        return k[..., 2::-1], k[..., 3:] / 255
     if plan.get("yazi", "buyuk") == "kucuk":  # ortada sabit, kucuk daktilo yazisi; ay altinda
         satir = [s for s in (" ".join(baslik) if isinstance(baslik, list) else baslik, f.get("ay")) if s]
         if not satir:
@@ -316,6 +332,15 @@ def zaman(plan, n):
         son = sinir[-1][2] + plan.get("son_bekle", 1.0)
         bas = [round(x[2] * fps) for x in sinir] + [round(son * fps)]
         return fps, [(x[0], x[1], b - a) for x, a, b in zip(sinir, bas, bas[1:]) if b > a]
+    if plan.get("hareket") == "film":  # hizli cikar, yumusak oturur, oturunca iki adim durur
+        egri = [0.118, 0.271, 0.453, 0.629, 0.765, 0.859, 0.941, 1.0]
+        aralik = vurus / 9
+        sinir, t = [(0, 1.0, 0.0)], plan.get("ilk_bekle", aralik) + bekle[0]
+        for k in range(1, n):
+            sinir += [(k, e, t + aralik * j) for j, e in enumerate(egri)]
+            t += vurus + bekle[k]
+        bas = [round(x[2] * fps) for x in sinir] + [round((sinir[-1][2] + plan.get("son_bekle", 1.0)) * fps)]
+        return fps, [(x[0], x[1], b - a) for x, a, b in zip(sinir, bas, bas[1:]) if b > a]
     inis, t = [], plan.get("ilk_bekle", vurus * (2 if plan.get("baslik") else 1))  # baslik okunsun
     for k in range(1, n):
         inis.append(round(t * fps))
@@ -337,6 +362,10 @@ def yukle(yol):
     with open(yol, encoding="utf-8") as f:
         plan = json.load(f)
     kok = os.path.dirname(os.path.abspath(yol))
+    for a, izin in (("hareket", ("film", "akici", "sicrama")), ("yazi", ("yan", "kucuk", "buyuk")),
+                    ("renk", ("dogal", "flas", "acik"))):
+        if plan.get(a) and plan[a] not in izin:
+            sys.exit(f"'{a}' sunlardan biri olmali: {', '.join(izin)}")
     for a in ("boyut", "cerceve"):
         if plan.get(a) and plan[a] not in BOYUT:
             sys.exit(f"'{a}' sunlardan biri olmali: {', '.join(BOYUT)}")
@@ -437,7 +466,7 @@ def main():
                            "-movflags", "+faststart", cikti], stdin=subprocess.PIPE)
     no = 0
     yazilar = [yazi_kati(plan, i, CW, CH) for i in range(len(s))]  # yeni ay, o fotoya sicrama baslayinca gelir
-    akici = plan.get("hareket") == "akici"  # akicida ay, gecisin ortasinda degisir
+    akici = plan.get("hareket") in ("akici", "film")  # ay, gecisin ortasinda degisir
     for i, t, adet in cizelge:
         im = yaz_ustune(cercevele(kare_ciz(s, i, t, W, H, tarz, no), plan), yazilar[i - 1 if akici and i and t < 0.5 else i]).tobytes()
         for _ in range(adet):
