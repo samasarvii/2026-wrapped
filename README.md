@@ -31,12 +31,12 @@ Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fo
 
 https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
 
-Bana yalnızca hangi versiyonu istediğimi sor: fotoğrafın tamamı, tam ekran 9:16 ya da 12 fotoğraflı 12 ay. Sonra başka soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
+Versiyon: fotoğraflarımın tamamı görünsün, hiçbiri kesilmesin. Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
 
 Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
 ```
 
-Claude yalnızca hangi versiyonu istediğini sorar, sonra videoyu verir.
+Claude soru sormadan videoyu verir. Ay adları çıksın istiyorsan ocaktan aralığa sırayla 12 fotoğraf ekle. Tam ekran istersen "Versiyon" satırına "tam ekran 9:16" yaz.
 
 Claude repoyu indiremediğini söylerse [2026-wrapped.zip dosyasını indirip](https://github.com/samasarvii/2026-wrapped/raw/main/2026-wrapped.zip) sohbete ekle.
 
