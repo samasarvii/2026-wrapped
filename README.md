@@ -14,7 +14,7 @@ Her fotoğraf bir sonrakinin içinde küçük bir kare olarak duruyor. Kamera ş
 
 ## Üç versiyon var
 
-1. **Fotoğrafın tamamı:** hiçbir fotoğraf kesilmez. Fotoğrafların dikeyse video 3:4, yataysa 4:3 olur. 6-12 fotoğraf.
+1. **Fotoğrafın tamamı:** video fotoğraflarının boyutunda olur. Dikeyse 3:4, yataysa 4:3. 6-12 fotoğraf.
 2. **Tam ekran 9:16:** ekranı doldurur ama fotoğrafların yanlarından kesilir. 6-12 fotoğraf.
 3. **12 ay:** her fotoğrafta ayının adı yazar, january'den december'a. Bunun için **12 fotoğraf** gerekir. Ocaktan aralığa sırayla ekle, Claude ayları bu sıraya göre yazar.
 
@@ -31,7 +31,7 @@ Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fo
 
 https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
 
-Versiyon: fotoğraflarımın tamamı görünsün, hiçbiri kesilmesin. Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
+Versiyon: fotoğraflarımın tamamı görünsün. Kenarlarına bulanık bant, boşluk ya da çerçeve ekleme. Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
 
 Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
 ```
@@ -55,7 +55,7 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 - Yüzünün net olduğu bir açılış fotoğrafı
 - Yanında boş yer olanlar: duvar, kapı, gökyüzü, zemin. Önceki fotoğraf oraya yerleşiyor
 - Yalnızca yüzünün göründüğü yakın çekimlerden en çok bir iki tane
-- Hepsi dikey ya da hepsi yatay olursa en temiz durur
+- Hepsi dikey ya da hepsi yatay olsun. Karışık atarsan farklı olan biraz kesilir
 
 ## Beğenmediğin yeri söyle
 

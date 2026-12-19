@@ -62,21 +62,6 @@ def kes(im, oran, odak, yakin=1.0):
     return im[int(y):int(round(y + ch)), int(x):int(round(x + cw))]
 
 
-def kadraj(im, oran, f):
-    """Fotoyu cerceveye getir. boyut 'tam' ise hicbir foto belirgin kesilmez: sigmayan, kendi bulanik zemininde tam durur."""
-    h, w = im.shape[:2]
-    kayip = 1 - min(w / h / oran, oran * h / w)
-    if not f.get("tam") or f.get("yakin", 1.0) > 1 or kayip <= 0.12:
-        return kes(im, oran, f.get("odak", [50, 50]), f.get("yakin", 1.0))
-    W, H = (w, round(w / oran)) if w / h > oran else (round(h * oran), h)
-    z = cv2.resize(kes(im, oran, [50, 50]), (max(8, W // 16), max(8, H // 16)), interpolation=cv2.INTER_AREA)
-    z = cv2.resize(cv2.GaussianBlur(z, (0, 0), max(z.shape) / 28), (W, H), interpolation=cv2.INTER_CUBIC)
-    z = (z * 0.72).astype(np.uint8)
-    x, y = (W - w) // 2, (H - h) // 2
-    z[y:y + h, x:x + w] = im
-    return z
-
-
 def kavis_maske(w, h, kavis):
     """Yuvarlak koseli dikdortgen; kavis = kisa kenarin yuzdesi, 100 = tam oval."""
     m = np.zeros((h, w), np.uint8)
@@ -116,7 +101,7 @@ def video_ac(yol, kes_, bas=0.0, en_cok=6.0):
 class Sahne:
     def __init__(self, f, kok, oran, ilk):
         self.ad = f["src"]
-        yol, kes_ = os.path.join(kok, f["src"]), lambda x: kadraj(x, oran, f)
+        yol, kes_ = os.path.join(kok, f["src"]), lambda x: kes(x, oran, f.get("odak", [50, 50]), f.get("yakin", 1.0))
         self.video, self.ay_kat = None, None
         if yol.lower().endswith((".mp4", ".mov", ".m4v", ".webm")):
             self.video = video_ac(yol, kes_, f.get("video_bas", 0.0))
@@ -448,14 +433,19 @@ def yukle(yol):
                     ("renk", ("dogal", "flas", "acik"))):
         if plan.get(a) and plan[a] not in izin:
             sys.exit(f"'{a}' sunlardan biri olmali: {', '.join(izin)}")
-    if plan.get("boyut") == "tam":  # cogu foto dikeyse 3:4, yataysa 4:3
-        dik = 0
+    if plan.get("boyut") == "tam":  # fotolarin en az kesildigi oran; kenara hicbir sey eklenmez
+        oranlar = []
         for f in plan["fotolar"]:
             f["tam"], y = True, os.path.join(kok, f["src"])
             im = cv2.VideoCapture(y).read()[1] if y.lower().endswith((".mp4", ".mov", ".m4v", ".webm")) else foto_ac(y)
-            dik += 0 if im is None else (1 if im.shape[0] > im.shape[1] else -1)
-        plan["boyut"] = "3:4" if dik >= 0 else "4:3"
+            oranlar.append(im.shape[1] / im.shape[0] if im is not None else 0.75)
+        kayip = lambda o, b: 1 - min(o * BOYUT[b][1] / BOYUT[b][0], BOYUT[b][0] / BOYUT[b][1] / o)
+        plan["boyut"] = min(BOYUT, key=lambda b: sum(round(kayip(o, b), 2) for o in oranlar))
         print("boyut:", plan["boyut"])
+        for k, o in enumerate(oranlar):
+            if kayip(o, plan["boyut"]) > 0.12:
+                print(f"NOT {k + 1}. foto ({plan['fotolar'][k]['src']}) digerlerinden farkli boyutta, %{kayip(o, plan['boyut']) * 100:.0f} "
+                      "kesiliyor; 'odak' ile yuzu ortala")
     for a in ("boyut", "cerceve"):
         if plan.get(a) and plan[a] not in BOYUT:
             sys.exit(f"'{a}' sunlardan biri olmali: {', '.join(BOYUT)}")
@@ -551,7 +541,7 @@ def main():
     CW, CH = BOYUT[plan["cerceve"]] if plan.get("cerceve") else (W, H)  # cikan videonun boyutu
     if a.is_ == "izgara":
         f = plan["fotolar"][int(a.girdi[1]) - 1]
-        im = kadraj(foto_ac(os.path.join(kok, f["src"])), W / H, f)
+        im = kes(foto_ac(os.path.join(kok, f["src"])), W / H, f.get("odak", [50, 50]), f.get("yakin", 1.0))
         return yaz(a.cikti or "izgara.jpg", izgara(im))
 
     s = sahnele(plan, kok, W, H)

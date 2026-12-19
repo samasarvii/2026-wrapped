@@ -26,7 +26,7 @@ Kişi versiyonu zaten yazdıysa hiçbir şey sorma. Yazmadıysa kısa tek mesaj 
 
 > Hangisi olsun? **1)** Fotoğrafın tamamı görünsün **2)** Tam ekran 9:16 (fotoğrafların yanları kesilir) **3)** 12 ay (12 fotoğraf ister)
 
-1. **Fotoğrafın tamamı.** Hiçbir fotoğraf kesilmez. Çoğu dikeyse 3:4, çoğu yataysa 4:3 olur, kendisi seçer: `"boyut":"tam"`
+1. **Fotoğrafın tamamı.** Video, fotoğrafların boyutunda olur (telefon fotoğrafında dikeyse 3:4, yataysa 4:3), kendisi seçer: `"boyut":"tam"`
 2. **Tam ekran 9:16.** `"boyut":"9:16"`
 3. **12 ay.** Her fotoğrafta ayının adı da yazar: `"boyut":"tam"`
 
@@ -53,10 +53,10 @@ Fotoğraflara `"ay":"january"` gibi İngilizce ve küçük harfle yaz.
 - Yer seçimi: önce düz duvar, kapı paneli, tablo, ekran ya da pencere; yoksa gökyüzü, zemin, koyu bir boşluk. Arkasıyla aynı renkte olup kaybolmasın.
 - Kimsenin yüzünü, elini ya da vücudunu kapatmasın; kişinin yanında boşta dursun.
 - "my 2026" ve "wrapped" yazılarının üstüne gelmesin. Yazılar soldan %5-23 ve %77-95'te, üstten %50'dedir; kareyi üstüne ya da altına koy. Yazı birinin yüzüne geliyorsa `baslik_y` değiştir; bu bütün fotoğrafları etkiler, hepsine yeniden bak.
-- Bulanık zeminde duran fotoğrafta kare bulanık banda konabilir. Yüzdeler bandı da sayar.
 - Art arda fotoğraflarda hep aynı köşeye koyma.
 
-Ayakta duran birinin tamamı, ayakları dahil görünsün. `boyut` `tam` iken `odak` ve `yakin` yazma.
+Ayakta duran birinin tamamı, ayakları dahil görünsün. `boyut` `tam` iken `yakin` yazma; `odak` yalnızca NOT satırında adı geçen, diğerlerinden farklı boyuttaki fotoğrafa yazılır. Onda yüzleri kadrajda tut.
+Fotoğrafın kenarına **hiçbir şey ekleme**: bulanık bant, siyah boşluk, çerçeve, renkli zemin, yapay zekâyla uzatma yok.
 `yuzey` (dört köşeyle eğik yerleştirme) yalnızca kişi "ekranın içinde, gerçekten oradaymış gibi dursun" derse kullanılır.
 
 **Kişi video da verdiyse** onu fotoğraf gibi sıraya koy: `"src": "konser.mp4"`. Video kendi sırası gelince oynar, küçülüp sonraki fotoğrafın içine girince de oynamaya devam eder, bitince son karesinde kalır. Sesi kullanılmaz.
@@ -86,7 +86,7 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Yanına 2-3 c
 
 | Genel alan | Anlamı |
 | --- | --- |
-| `boyut` | `tam`: hiçbir fotoğraf kesilmez, oranı kendisi seçer, uymayan fotoğraf bulanık zeminde tam durur. Ya da sabit oran: `9:16`, `4:5`, `3:4`, `1:1`, `4:3`, `16:9` |
+| `boyut` | `tam`: fotoğrafların en az kesildiği oranı kendisi seçer, kenara bir şey eklemez. Ya da sabit oran: `9:16`, `4:5`, `3:4`, `1:1`, `4:3`, `16:9` |
 | `cerceve` | Verilirse fotoğraf bu boyutta siyah karenin ortasında durur (`9:16`) |
 | `hareket` | `film` (bunu seç: hızlı çıkar, yumuşak oturur, kısa durur), `akici` (hiç durmaz) ya da `sicrama` (sert sıçrar) |
 | `yazi` | `yan`: solda ve sağda ince sabit yazı. `kucuk`: ortada sabit daktilo yazısı, ay altında. `buyuk`: açılışta büyük başlık, ay köşede etikette |
