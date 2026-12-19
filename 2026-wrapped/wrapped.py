@@ -219,14 +219,41 @@ def sigdir(d, yazi, ad, boy, en):
     return f if gen <= en else font(ad, boy * en / gen)
 
 
+def ay_bas(s, f, plan, W, H):
+    """Ayi fotonun kendisine yaz: foto kuculup gidince ay da onunla kuculur."""
+    k = max(1.0, 1.5 * H / s.h)  # yazi keskin ciksin diye kucuk fotoyu buyut
+    if k > 1:
+        s.im = cv2.resize(s.im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        if s.q is not None:
+            s.q, s.qw, s.qh = s.q * np.float32([s.im.shape[1] / s.w, s.im.shape[0] / s.h]), s.qw * k, s.qh * k
+            s.yansima, s.golge = (cv2.resize(x, (s.im.shape[1], s.im.shape[0])) for x in (s.yansima, s.golge))
+            if s.ortu is not None:
+                s.ortu = cv2.resize(s.ortu, (s.im.shape[1], s.im.shape[0]))
+        s.h, s.w = s.im.shape[:2]
+    # tam ekran dikeyde alt taraf Instagram yazilarinin altinda kalir, ay yukarida durur
+    x, y = f.get("ay_yer") or plan.get("ay_yer") or ([5.5, 91] if W / H > 0.7 else [5.5, 66])
+    fn, yer = font("Inter-Duz", s.w * 0.052), (s.w * x / 100, s.h * y / 100)
+    golge, kat = Image.new("RGBA", (s.w, s.h), (0, 0, 0, 0)), Image.new("RGBA", (s.w, s.h), (0, 0, 0, 0))
+    if s.q is not None:
+        k = ImageDraw.Draw(kat).textbbox(yer, f["ay"], font=fn, anchor="lm")
+        (x0, y0), (x1, y1) = s.q.min(0), s.q.max(0)
+        if k[0] < x1 and k[2] > x0 and k[1] < y1 and k[3] > y0:
+            print(f"UYARI {s.ad}: kart '{f['ay']}' yazisinin ustune geliyor; 'ay_yer' ya da 'kart' degistir")
+    ImageDraw.Draw(golge).text(yer, f["ay"], font=fn, anchor="lm", fill=(0, 0, 0, 170))
+    ImageDraw.Draw(kat).text(yer, f["ay"], font=fn, anchor="lm", fill=(255, 255, 255, 255))
+    golge = golge.filter(ImageFilter.GaussianBlur(s.w * 0.008))
+    golge.alpha_composite(kat)
+    r = np.array(golge).astype(np.float32)
+    a = r[..., 3:] / 255
+    s.im = (s.im * (1 - a) + r[..., 2::-1] * a).astype(np.uint8)
+
+
 def yazi_kati(plan, i, W, H):
     """i. fotonun ustune gelecek yazi (RGBA) ya da None. Acilista baslik, her fotoda ay etiketi."""
     f, baslik = plan["fotolar"][i], plan.get("baslik")
-    if plan.get("yazi") == "yan":  # solda ve sagda ince, sabit yazi; ay varsa sagda ay durur
+    if plan.get("yazi") == "yan":  # solda ve sagda ince, sabit yazi (ay fotonun icinde: ay_bas)
         p = list(baslik) if isinstance(baslik, list) else [baslik or ""]
         sol, sag = (p + [""])[:2]
-        if any(x.get("ay") for x in plan["fotolar"]):  # ayi bilinmeyen fotoda sag bos kalir
-            sag = f.get("ay", "")
         if not (sol or sag):
             return None
         kat, golge = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -390,6 +417,10 @@ def sahnele(plan, kok, W, H):
         p = x.q / [x.w, x.h]
         if p.min() < 0 or p.max() > 1:
             print(f"UYARI {k + 1}. foto: yuzey karenin disina tasiyor; 'odak' ile kesimi kaydir")
+    if plan.get("yazi") == "yan":
+        for x, f in zip(s, plan["fotolar"]):
+            if f.get("ay"):
+                ay_bas(x, f, plan, W, H)
     return s
 
 

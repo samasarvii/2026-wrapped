@@ -1,6 +1,6 @@
 # 2026 Wrapped
 
-![Örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda fotoğrafın ayı yazıyor.](assets/ornek.gif)
+![Örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped, her fotoğrafın üstünde ayı yazıyor.](assets/ornek.gif)
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 

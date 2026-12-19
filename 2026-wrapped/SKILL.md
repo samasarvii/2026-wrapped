@@ -30,11 +30,11 @@ Fotoğraflara bakmadan önce şu dört soruyu **tek mesajda**, seçenekleriyle s
    c) 4:3 ama siyah dikey çerçeve içinde (Story ve TikTok için): `"boyut":"4:3","cerceve":"9:16"`
    d) Gönderi `"4:5"`, kare `"1:1"`, geniş `"16:9"`
 2. **Yazı?**
-   a) Solda "my 2026", sağda fotoğrafın ayı, ince yazı: `"yazi":"yan"`
+   a) Solda "my 2026", sağda "wrapped", ince yazı: `"yazi":"yan"`
    b) Ortada küçük daktilo yazısı: `"yazi":"kucuk"`
    c) Açılışta büyük başlık: `"yazi":"buyuk"`
    d) Kendi yazısı ya da hiç yazı yok (`baslik` yazma)
-3. **Ay adları yazsın mı?** a) Evet, her fotoğrafa `"ay":"mart"` gibi küçük harfle b) Hayır (`yan` yazıda sağda "wrapped" durur)
+3. **Ay adları yazsın mı?** a) Evet, İngilizce: her fotoğrafa `"ay":"march"` gibi küçük harfle b) Türkçe c) Hayır
 4. **Şarkı?**
    a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":3`
    b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1,2-1,5 saniye sürecek `vurus` değerini seç
@@ -74,7 +74,7 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 | `renk` | `dogal`, `flas` (gece fotoğrafları), `acik` (gündüz, yumuşak) |
 | `baslik` | Yan yazıda `["my 2026", "wrapped"]`, küçük yazıda `"2026 wrapped"`, büyük başlıkta `["2026", "Wrapped"]` |
 | `baslik_y` | Yazının üstten yüzdesi: yan ve küçükte 50, büyükte 9. Yüze gelirse değiştir |
-| `ay_yer` | Büyük başlıkta ay etiketinin yeri, soldan ve üstten % (`[7, 62]`). Fotoğrafın içine de yazılabilir |
+| `ay_yer` | Ayın yeri, soldan ve üstten % (`yan` yazıda `[5.5, 91]`, büyük başlıkta `[7, 62]`). Fotoğrafın içine de yazılabilir |
 | `bpm`, `vurus` | Şarkının temposu ve kaç vuruşta bir yeni fotoğraf geldiği. 120 ve 2: saniyede bir |
 | `adim` | Bir geçişteki adım sayısı: `akici` 13, `sicrama` 5 (`film`de sabittir). `sicrama`da `adim_kare` her adımın süresidir (3) |
 | `son_bekle` | Son fotoğrafta durulan saniye |
@@ -84,7 +84,7 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 | --- | --- |
 | `kart` | Düz fotoğraf kartı: `[merkez x, merkez y, genişlik]`, kesilmiş karenin yüzdesi |
 | `yuzey` | Kart yerine gerçek yüzey. Dört köşe, kesilmiş karenin yüzdesi. İçerideki fotoğrafın sol üst, sağ üst, sağ alt, sol alt köşesi |
-| `ay` | Etikette yazacak ay: `"Mart"`. Yüzü ya da yüzeyi kapatıyorsa o fotoğrafa `ay_yer` ver |
+| `ay` | Fotoğrafın ayı: `"march"`. `yan` yazıda fotoğrafın içine yazılır ve onunla birlikte küçülür; kart üstüne gelmesin. Yüzü ya da yüzeyi kapatıyorsa o fotoğrafa `ay_yer` ver |
 | `odak`, `yakin` | Dikey kesimin ortası (%) ve sıkılığı. Değişirse köşeleri yeniden oku |
 | `ic_odak` | Yüzeyde önceki fotoğrafın neresi görünsün. Yüzü buraya getir |
 | `kavis` | Köşe yuvarlaklığı: telefon 15-25, yuvarlak ayna ya da gözlük camı 100 |

@@ -4,11 +4,11 @@
   "hareket": "film", "bpm": 126.5, "vurus": 3, "son_bekle": 1.0,
   "renk": "dogal", "yazi": "yan", "baslik": ["my 2026", "wrapped"],
   "fotolar": [
-    {"src": "1.jpg", "ay": "ocak"},
-    {"src": "2.jpg", "ay": "mart", "kart": [56.5, 33, 46]},
-    {"src": "3.jpg", "ay": "haziran", "kart": [80.3, 49.3, 18]},
-    {"src": "5.jpg", "ay": "ağustos", "kart": [65, 29.5, 22]},
-    {"src": "4.jpg", "ay": "ekim", "kart": [25, 33, 18]},
-    {"src": "6.jpg", "ay": "aralık", "kart": [33.4, 65.5, 17]}
+    {"src": "1.jpg", "ay": "january"},
+    {"src": "2.jpg", "ay": "march", "kart": [56.5, 33, 46]},
+    {"src": "3.jpg", "ay": "june", "kart": [80.3, 49.3, 18]},
+    {"src": "5.jpg", "ay": "august", "kart": [65, 29.5, 22]},
+    {"src": "4.jpg", "ay": "october", "kart": [25, 33, 18]},
+    {"src": "6.jpg", "ay": "december", "kart": [33.4, 65.5, 17]}
   ]
 }
