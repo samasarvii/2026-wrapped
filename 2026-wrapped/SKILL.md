@@ -35,6 +35,7 @@ Fotoğraflara bakmadan önce şu dört soruyu **tek mesajda**, seçenekleriyle s
    c) Açılışta büyük başlık: `"yazi":"buyuk"`
    d) Kendi yazısı ya da hiç yazı yok (`baslik` yazma)
 3. **Ay adları yazsın mı?** a) Evet, İngilizce: her fotoğrafa `"ay":"march"` gibi küçük harfle b) Türkçe c) Hayır
+   Her fotoğrafın ayını tek tek sorma. Şöyle sor: "Fotoğrafları attığın sıraya göre aylara ayırıyorum: ilki ocak, sonuncusu aralık. Yoksa her fotoğrafın ayını sen mi söylemek istersin?" Cevap gelmezse sıraya göre ayır.
 4. **Şarkı?**
    a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":3`
    b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1,2-1,5 saniye sürecek `vurus` değerini seç
@@ -48,10 +49,10 @@ En kolayı **düz kart** (`kart`): önceki fotoğrafı duvar, masa, koyu kıyafe
 Karede düz bir yüzey varsa onu da kullanabilirsin (`yuzey`): açık ya da kapalı ekran, ayna, pencere, gözlük camı, çerçeve, afiş, kitap sayfası, baskılı tişört, masadaki kâğıt.
 Yandan görünen ekranı yüzey olarak kullanma, yapıştırılmış gibi durur; orada düz kart seç.
 
-**2. Sırala.** Açılış: yüzün en net ve en canlı olduğu kare (buna yüzey gerekmez). Kapanış: en ferah kare.
-Her fotoğrafın ayını belirle: önce dosyadaki çekim tarihine bak, yoksa kişiye sor. Ay uydurma, bilinmiyorsa etiketi koyma.
-Aradakileri aylara göre diz; ay sırası güzel durmuyorsa benzer renkleri yan yana getir.
-Sırayı kişiye kısa bir liste olarak göster ("Mart'taki konser → Haziran'daki laptop ekranında") ve onayını al.
+**2. Sırala.** Fotoğrafları kişinin attığı sırada kullan, sırayı kendin değiştirme. Klasör verdiyse dosya adı sırasını al.
+Ayları bu sıraya yay: ilk fotoğraf ocak, sonuncu aralık, aradakiler eşit aralıkla (6 fotoğraf: 1, 3, 5, 8, 10, 12. ay; 9 fotoğraf: 1, 2, 4, 5, 6, 8, 9, 11, 12. ay; 12 fotoğraf: her aya bir tane).
+Kişi ayları kendisi söylerse onunkileri yaz ve fotoğrafları o aylara göre diz.
+Sırayı kişiye kısa bir liste olarak göster ("1. ocak: kafe, 2. mart: konser") ve onayını al; ay yanlışsa söylesin, düzelt.
 
 **3. Yerleri işaretle.** `plan.json` yaz. Kart için merkezi ve genişliği, yüzey için dört köşeyi ver. `izgara` çıktısından dört köşeyi oku, `yakin` ile bak: solda çizdiğin çerçeve, sağda sonuç.
 Fotoğraf yüzeyden taşmayana kadar düzelt. Çoğu yüzey iki üç deneme ister, atlama.
