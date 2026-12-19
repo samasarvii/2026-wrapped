@@ -1,22 +1,29 @@
 # 2026 Wrapped
 
-![Bir fotoğraf daktilodaki kâğıtta, o kare laptop ekranında, o da telefonda çıkıyor.](assets/ornek.gif)
+![Örgü sahneler sırayla birbirinin içinden çıkıyor, ortada küçük 2026 wrapped yazısı ve ay adı var.](assets/ornek.gif)
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
-Her fotoğraf bir sonrakinin içinde bir yere yerleşiyor: laptop ekranı, ayna, gözlük camı, tişört, masadaki kâğıt. Kamera ritimle geriye sıçrıyor, yılın tek videoda akıyor. Açılışta "2026 Wrapped" başlığı, her fotoğrafta ayı yazıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+Her fotoğraf bir sonrakinin içinde küçük bir kart olarak duruyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Boyutu, yazıyı, ay adlarını ve şarkıyı Claude sana soruyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
 
 ## Kod bilmeden: Claude uygulaması
 
-1. [2026-wrapped.zip dosyasını indir](https://github.com/samasarvii/2026-wrapped/raw/main/2026-wrapped.zip).
-2. Claude'da kod çalıştırma özelliği açık olsun (Ayarlar içinde, yetenekler bölümünde).
-3. Yeni bir sohbet aç. Zip'i ve fotoğraflarını **dosya olarak** ekle.
-4. Şunu yapıştır:
+1. Claude'da kod çalıştırma özelliği açık olsun (Ayarlar içinde, yetenekler bölümünde).
+2. Yeni bir sohbet aç, 6-12 fotoğrafını **dosya olarak** ekle.
+3. Bunu yapıştır:
 
 ```
-Ekteki 2026-wrapped.zip dosyasını aç, içindeki SKILL.md'yi oku ve fotoğraflarımdan 2026 Wrapped videomu yap.
-Önce hangi fotoğrafın nereye geleceğini göster, ben onaylayınca videoyu çıkar.
+Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın.
+
+1. https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
+2. Başlamadan önce bana tek mesajda seçenekleriyle sor: video hangi boyutta olsun, üstünde ne yazsın, ay adları çıksın mı, hangi şarkıya göre kesilsin.
+3. Fotoğraflarıma tek tek bak. Hangisinin hangisinin içinde nereye geleceğini kısa bir liste olarak yaz ve onayımı bekle.
+4. Önce kareleri yan yana göster. Beğenirsem videoyu indirebileceğim sessiz bir MP4 olarak ver.
+
+Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
 ```
+
+Claude repoyu indiremediğini söylerse [2026-wrapped.zip dosyasını indirip](https://github.com/samasarvii/2026-wrapped/raw/main/2026-wrapped.zip) sohbete ekle.
 
 ## Claude Code kullanıyorsan
 
@@ -30,11 +37,10 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 
 ## Hangi fotoğraflar güzel durur?
 
-- İçinde ekran, ayna, gözlük, çerçeve, afiş, kitap ya da kâğıt görünenler
 - Yüzünün net olduğu bir açılış fotoğrafı
-- Geniş, ferah bir kapanış fotoğrafı
-
-Hepsinde ekran olması gerekmiyor. Birkaç tanesinde olması yeter.
+- İçinde sakin bir yer olanlar: duvar, masa, gökyüzü, koyu bir kıyafet. Önceki fotoğraf oraya yerleşiyor
+- Ekran, ayna, çerçeve ya da kâğıt görünüyorsa daha da güzel
+- Çoğu yataysa 4:3, çoğu dikeyse 9:16 seç
 
 ## Beğenmediğin yeri söyle
 
@@ -46,9 +52,11 @@ Hepsinde ekran olması gerekmiyor. Birkaç tanesinde olması yeter.
 
 > Gece fotoğrafları çok, flaş görünümü yap.
 
+> Tam ekran dikey olanını da ver.
+
 ## Müzik
 
-Video sessiz geliyor. Şarkıyı paylaşırken Instagram'da ekle. Seçtiğin şarkının temposunu (BPM) Claude'a söylersen geçişler ona göre ayarlanır.
+Video sessiz geliyor. Şarkıyı paylaşırken Instagram'da ekle. Hazır ritim Vintage Vuitton (earfzilla) için ayarlı. Başka bir şarkı seçersen temposunu (BPM) Claude'a söyle, geçişler ona göre ayarlanır.
 
 Yazı fontları Bodoni Moda ve Archivo, ikisi de açık lisanslı (SIL OFL, metinleri `font` klasöründe).
 

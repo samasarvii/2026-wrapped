@@ -14,7 +14,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-BOYUT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080)}
+BOYUT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080), "3:4": (1080, 1440), "4:3": (1440, 1080),
+         "16:9": (1920, 1080)}
 
 def ffmpeg_bul():
     """Bilgisayardaki ffmpeg, yoksa imageio-ffmpeg paketinin getirdigi."""
@@ -86,8 +87,12 @@ class Sahne:
         self.q = None
         if ilk:
             return
+        if "kart" in f:  # duz foto karti: merkez x, merkez y, genislik (%); orani videonunkiyle ayni
+            kx, ky, en = f["kart"]
+            f = {**f, "yuzey": [kx - en / 2, ky - en / 2, kx + en / 2, ky - en / 2,
+                                kx + en / 2, ky + en / 2, kx - en / 2, ky + en / 2]}
         if "yuzey" not in f:
-            sys.exit(f"{self.ad}: ilk foto disinda her fotoda 'yuzey' (4 kose, %) olmali")
+            sys.exit(f"{self.ad}: ilk foto disinda her fotoda 'kart' ya da 'yuzey' olmali")
         self.q = np.float32(f["yuzey"]).reshape(4, 2) * np.float32([self.w, self.h]) / 100
         if not cv2.isContourConvex(self.q.reshape(-1, 1, 2)) or cv2.contourArea(self.q, True) < 0:
             sys.exit(f"{self.ad}: koseler sirayla sol-ust, sag-ust, sag-alt, sol-alt olmali")
@@ -216,7 +221,25 @@ def sigdir(d, yazi, ad, boy, en):
 
 def yazi_kati(plan, i, W, H):
     """i. fotonun ustune gelecek yazi (RGBA) ya da None. Acilista baslik, her fotoda ay etiketi."""
-    f, baslik = plan["fotolar"][i], plan.get("baslik") if i == 0 else None
+    f, baslik = plan["fotolar"][i], plan.get("baslik")
+    if plan.get("yazi", "buyuk") == "kucuk":  # ortada sabit, kucuk daktilo yazisi; ay altinda
+        satir = [s for s in (" ".join(baslik) if isinstance(baslik, list) else baslik, f.get("ay")) if s]
+        if not satir:
+            return None
+        kat, golge = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        boy = min(W, H) * 0.035
+        for n, m in enumerate(satir):
+            yer = (W / 2, H * plan.get("baslik_y", 50) / 100 + n * boy * 1.25)
+            fn = sigdir(ImageDraw.Draw(kat), m, "CourierPrime-Bold", boy, W * 0.84)
+            ImageDraw.Draw(golge).text(yer, m, font=fn, anchor="mm", fill=(0, 0, 0, 230), stroke_width=2,
+                                       stroke_fill=(0, 0, 0, 230))
+            ImageDraw.Draw(kat).text(yer, m, font=fn, anchor="mm", fill=(255, 255, 255, 255))
+        golge = golge.filter(ImageFilter.GaussianBlur(boy * 0.12))
+        golge.alpha_composite(kat)
+        k = np.array(golge).astype(np.float32)
+        return k[..., 2::-1], k[..., 3:] / 255
+    if i:
+        baslik = None
     if not baslik and not f.get("ay"):
         return None
     kat = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -234,7 +257,8 @@ def yazi_kati(plan, i, W, H):
         yy = np.arange(H, dtype=np.float32)
         g = 135 * np.clip((son + W * 0.2 - yy) / (son + W * 0.2 - y), 0, 1) ** 1.2
         g = Image.fromarray(np.repeat(g[:, None], W, 1).astype(np.uint8))
-        kat.paste((50, 2, 14, 255), (0, 0), g)
+        if not plan.get("cerceve"):  # siyah cercevede gerek yok
+            kat.paste((50, 2, 14, 255), (0, 0), g)
         golge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         for x, yy, m, fn, _ in satir:
             ImageDraw.Draw(golge).text((x, yy + W * 0.006), m, font=fn, anchor="mt", fill=(20, 0, 6, 200))
@@ -258,6 +282,17 @@ def yazi_kati(plan, i, W, H):
     return k[..., 2::-1], k[..., 3:] / 255
 
 
+def cercevele(im, plan):
+    """Fotoyu siyah dikey karenin ortasina koy ('cerceve': '9:16')."""
+    if not plan.get("cerceve"):
+        return im
+    W, H = BOYUT[plan["cerceve"]]
+    h, w = im.shape[:2]
+    k = np.zeros((H, W, 3), np.uint8)
+    k[(H - h) // 2:(H - h) // 2 + h, (W - w) // 2:(W - w) // 2 + w] = im
+    return k
+
+
 def yaz_ustune(im, kat):
     return im if kat is None else (im * (1 - kat[1]) + kat[0] * kat[1]).astype(np.uint8)
 
@@ -272,6 +307,15 @@ def zaman(plan, n):
     fps, adim, ak = plan.get("fps", 30), plan.get("adim", 5), plan.get("adim_kare", 3)
     vurus = 60 / plan.get("bpm", 120) * plan.get("vurus", 2)  # iki oturma arasi, saniye
     bekle = [f.get("bekle", 0) for f in plan["fotolar"]]
+    if plan.get("hareket", "sicrama") == "akici":  # hic durmaz: yavas baslar, hizlanir, otururken yavaslar
+        adim = plan.get("adim", 13)
+        sinir, t = [(0, 1.0, 0.0)], plan.get("ilk_bekle", 0) + bekle[0]  # (foto, t, baslangic sn)
+        for k in range(1, n):
+            sinir += [(k, (1 - np.cos(np.pi * j / adim)) / 2, t + vurus * j / adim) for j in range(1, adim + 1)]
+            t += vurus + bekle[k]
+        son = sinir[-1][2] + plan.get("son_bekle", 1.0)
+        bas = [round(x[2] * fps) for x in sinir] + [round(son * fps)]
+        return fps, [(x[0], x[1], b - a) for x, a, b in zip(sinir, bas, bas[1:]) if b > a]
     inis, t = [], plan.get("ilk_bekle", vurus * (2 if plan.get("baslik") else 1))  # baslik okunsun
     for k in range(1, n):
         inis.append(round(t * fps))
@@ -293,7 +337,13 @@ def yukle(yol):
     with open(yol, encoding="utf-8") as f:
         plan = json.load(f)
     kok = os.path.dirname(os.path.abspath(yol))
+    for a in ("boyut", "cerceve"):
+        if plan.get(a) and plan[a] not in BOYUT:
+            sys.exit(f"'{a}' sunlardan biri olmali: {', '.join(BOYUT)}")
     W, H = BOYUT[plan.get("boyut", "9:16")]
+    if plan.get("cerceve"):  # cerceveye sigacak kadar kucult, cift sayi
+        k = min(BOYUT[plan["cerceve"]][0] / W, BOYUT[plan["cerceve"]][1] / H)
+        W, H = int(W * k) // 2 * 2, int(H * k) // 2 * 2
     return plan, kok, W, H
 
 
@@ -353,6 +403,7 @@ def main():
 
     plan, kok, W, H = yukle(a.girdi[0])
     tarz = plan.get("renk", "dogal")
+    CW, CH = BOYUT[plan["cerceve"]] if plan.get("cerceve") else (W, H)  # cikan videonun boyutu
     if a.is_ == "izgara":
         f = plan["fotolar"][int(a.girdi[1]) - 1]
         im = kes(foto_ac(os.path.join(kok, f["src"])), W / H, f.get("odak", [50, 50]), f.get("yakin", 1.0))
@@ -372,22 +423,23 @@ def main():
         return yaz(a.cikti or "yakin.jpg", np.hstack([ham, dolu]))
 
     if a.is_ == "kare":
-        ks = [cv2.resize(yaz_ustune(kare_ciz(s, i, 1, W, H, tarz), yazi_kati(plan, i, W, H)), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA)
+        ks = [cv2.resize(yaz_ustune(cercevele(kare_ciz(s, i, 1, W, H, tarz), plan), yazi_kati(plan, i, CW, CH)), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA)
               for i in range(len(s))]
         return yaz(a.cikti or "kareler.jpg", np.hstack(ks))
 
     fps, cizelge = zaman(plan, len(s))
     toplam = sum(c[2] for c in cizelge)
     cikti = a.cikti or os.path.join(kok, plan.get("cikti", "2026-wrapped.mp4"))
-    ff = subprocess.Popen([ffmpeg_bul(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+    ff = subprocess.Popen([ffmpeg_bul(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{CW}x{CH}",
                            "-r", str(fps), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                            "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
                            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                            "-movflags", "+faststart", cikti], stdin=subprocess.PIPE)
     no = 0
-    yazilar = [yazi_kati(plan, i, W, H) for i in range(len(s))]  # yeni ay, o fotoya sicrama baslayinca gelir
+    yazilar = [yazi_kati(plan, i, CW, CH) for i in range(len(s))]  # yeni ay, o fotoya sicrama baslayinca gelir
+    akici = plan.get("hareket") == "akici"  # akicida ay, gecisin ortasinda degisir
     for i, t, adet in cizelge:
-        im = yaz_ustune(kare_ciz(s, i, t, W, H, tarz, no), yazilar[i]).tobytes()
+        im = yaz_ustune(cercevele(kare_ciz(s, i, t, W, H, tarz, no), plan), yazilar[i - 1 if akici and i and t < 0.5 else i]).tobytes()
         for _ in range(adet):
             ff.stdin.write(im)
         no += 1

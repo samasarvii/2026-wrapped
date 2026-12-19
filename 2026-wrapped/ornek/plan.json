@@ -1,11 +1,14 @@
 {
-  "cikti": "ornek.mp4", "boyut": "9:16", "renk": "dogal", "bpm": 120, "vurus": 2, "son_bekle": 1.5,
-  "baslik": ["2026", "Wrapped"],
+  "cikti": "ornek.mp4",
+  "boyut": "4:3", "cerceve": "9:16",
+  "hareket": "akici", "bpm": 126.5, "vurus": 2.5, "son_bekle": 1.0,
+  "renk": "dogal", "yazi": "kucuk", "baslik": "2026 wrapped",
   "fotolar": [
-    {"src": "1.jpg", "ay": "Ocak", "ay_yer": [64, 60], "odak": [50, 50]},
-    {"src": "2.jpg", "ay": "Mart", "odak": [65, 50], "yuzey": [21,28.4, 64.6,30.6, 57.9,47.8, 13.4,45.4], "baski": 0.8, "ic_odak": [50, 50]},
-    {"src": "3.jpg", "ay": "Ağustos", "ay_yer": [7, 44], "yuzey": [7.5,65.2, 43.3,65.2, 45.6,78.6, 9.2,79.6], "cam": 0.4, "ic_odak": [50, 38],
-     "ortu": [[7,67.9, 8.4,68.5, 9.2,69.5, 8.9,70.8, 7.6,72.2, 6,72], [7,74.9, 9.9,75.6, 10.2,76.7, 9.9,77.4, 8.6,76.8, 7,76]]},
-    {"src": "4.jpg", "ay": "Aralık", "odak": [70, 50], "yuzey": [79,78.8, 98.3,82.2, 64.5,88.9, 44.8,85], "oran": 0.5, "kavis": 25, "cam": 0.3}
+    {"src": "1.jpg", "ay": "ocak"},
+    {"src": "2.jpg", "ay": "mart", "kart": [56.5, 33, 46]},
+    {"src": "3.jpg", "ay": "haziran", "kart": [80.3, 49.3, 18]},
+    {"src": "4.jpg", "ay": "ağustos", "kart": [67.5, 32, 30]},
+    {"src": "5.jpg", "ay": "ekim", "kart": [65, 29.5, 24]},
+    {"src": "6.jpg", "ay": "aralık", "kart": [33.4, 65.5, 17]}
   ]
 }
