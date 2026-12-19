@@ -27,7 +27,7 @@ Fotoğrafların arasına **1-2 kısa video** da koyabilirsin: konser, deniz, do�
 3. Bunu yapıştır:
 
 ```
-Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın.
+Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın. Aralarında video varsa canlı oynasın.
 
 1. https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
 2. Başlamadan önce bana tek mesajda seçenekleriyle sor: hangi versiyonu istediğimi (yatay 4:3, tam ekran 9:16 ya da 12 fotoğraflı 12 ay) ve hangi şarkıya göre kesileceğini.
