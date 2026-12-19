@@ -1,6 +1,12 @@
 # 2026 Wrapped
 
-![Örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped, her fotoğrafın üstünde ayı yazıyor.](assets/ornek.gif)
+<a href="assets/ornek-4x3.mp4"><img src="assets/ornek.gif" width="62%" alt="4:3 örnek: örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped, her fotoğrafın üstünde ayı yazıyor."></a>
+
+**Yatay 4:3.** [Videoyu aç](assets/ornek-4x3.mp4)
+
+**İstersen böyle, tam ekran 9:16:** [Videoyu aç](assets/ornek-9x16.mp4)
+
+<a href="assets/ornek-9x16.mp4"><img src="assets/ornek-dikey.gif" width="36%" alt="9:16 örnek: kupa fotoğrafı daktilodaki kâğıtta, o laptop ekranında, o da telefon ekranında duruyor."></a>
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
@@ -60,7 +66,7 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 
 Video sessiz geliyor. Şarkıyı paylaşırken Instagram'da ekle. Hazır ritim Vintage Vuitton (earfzilla) için ayarlı. Başka bir şarkı seçersen temposunu (BPM) Claude'a söyle, geçişler ona göre ayarlanır.
 
-Yazı fontları Bodoni Moda ve Archivo, ikisi de açık lisanslı (SIL OFL, metinleri `font` klasöründe).
+Yazı fontları Inter, Courier Prime, Bodoni Moda ve Archivo, hepsi açık lisanslı (SIL OFL, metinleri `font` klasöründe).
 
 ---
 
