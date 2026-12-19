@@ -2,7 +2,7 @@
 
 <a href="https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4"><img src="assets/ornek.gif" width="62%" alt="4:3 örnek: örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped yazıyor."></a>
 
-**Yatay 4:3.** [Videoyu indir](https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4)
+**Fotoğrafın tamamı görünüyor.** [Videoyu indir](https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4)
 
 **İstersen böyle, tam ekran 9:16:** [Videoyu indir](https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-9x16.mp4)
 
@@ -10,12 +10,12 @@
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
-Her fotoğraf bir sonrakinin içinde bir yere oturuyor: tabloya, pencereye, ekrana, duvara. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+Her fotoğraf bir sonrakinin içinde küçük bir kare olarak duruyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
 
 ## Üç versiyon var
 
-1. **Yatay 4:3:** 6-12 fotoğraf, ay adı yok.
-2. **Tam ekran 9:16:** 6-12 fotoğraf, ay adı yok. Fotoğrafların çoğu dikeyse bunu seç.
+1. **Fotoğrafın tamamı:** hiçbir fotoğraf kesilmez. Fotoğrafların dikeyse video 3:4, yataysa 4:3 olur. 6-12 fotoğraf.
+2. **Tam ekran 9:16:** ekranı doldurur ama fotoğrafların yanlarından kesilir. 6-12 fotoğraf.
 3. **12 ay:** her fotoğrafta ayının adı yazar, january'den december'a. Bunun için **12 fotoğraf** gerekir. Ocaktan aralığa sırayla ekle, Claude ayları bu sıraya göre yazar.
 
 Fotoğrafların arasına **1-2 kısa video** da koyabilirsin: konser, deniz, doğum günü. Sırası gelince canlı oynar, küçülünce de oynamaya devam eder.
@@ -31,7 +31,7 @@ Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fo
 
 https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
 
-Bana yalnızca hangi versiyonu istediğimi sor: yatay 4:3, tam ekran 9:16 ya da 12 fotoğraflı 12 ay. Sonra başka soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
+Bana yalnızca hangi versiyonu istediğimi sor: fotoğrafın tamamı, tam ekran 9:16 ya da 12 fotoğraflı 12 ay. Sonra başka soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
 
 Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
 ```
@@ -53,13 +53,13 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 ## Hangi fotoğraflar güzel durur?
 
 - Yüzünün net olduğu bir açılış fotoğrafı
-- Arkanda ekran, ayna, tablo, pencere, kapı ya da düz bir duvar görünenler. Önceki fotoğraf oraya yerleşiyor
+- Yanında boş yer olanlar: duvar, kapı, gökyüzü, zemin. Önceki fotoğraf oraya yerleşiyor
 - Yalnızca yüzünün göründüğü yakın çekimlerden en çok bir iki tane
-- Çoğu yataysa 4:3, çoğu dikeyse 9:16 seç
+- Hepsi dikey ya da hepsi yatay olursa en temiz durur
 
 ## Beğenmediğin yeri söyle
 
-> 3. fotoğraf ekrandan taşıyor.
+> 3. fotoğraftaki küçük kare sola gelsin.
 
 > Daha hızlı geçsin.
 
