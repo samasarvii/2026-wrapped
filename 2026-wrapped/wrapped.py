@@ -208,6 +208,20 @@ def ciz(sahneler, i, M, W, H):
     return dis
 
 
+def iceride_tut(M, s, W, H):
+    """Kamera fotonun disina bakmasin: gorunen alan tasiyorsa kaydir, gerekirse biraz yaklastir."""
+    p = np.array([[0, 0, 1], [W, 0, 1], [W, H, 1], [0, H, 1]], float) @ np.linalg.inv(M).T
+    if p[:, 2].min() * p[:, 2].max() <= 0:
+        return M
+    p = p[:, :2] / p[:, 2:]
+    (x0, y0), (x1, y1) = p.min(0), p.max(0)
+    k = min(1.0, s.w / (x1 - x0), s.h / (y1 - y0))
+    ox, oy = (x0 + x1) / 2, (y0 + y1) / 2
+    gx, gy = (x1 - x0) * k / 2, (y1 - y0) * k / 2
+    nx, ny = min(max(ox, gx), s.w - gx), min(max(oy, gy), s.h - gy)
+    return M @ np.linalg.inv(np.array([[k, 0, nx - k * ox], [0, k, ny - k * oy], [0, 0, 1.0]]))
+
+
 def gorunum(sahneler, i, t, W, H):
     """i. fotoda kamera konumu. t=0: yuzeydeki foto tam onceki karedeki yerinde, t=1: foto i tam ekran."""
     s = sahneler[i]
@@ -219,7 +233,7 @@ def gorunum(sahneler, i, t, W, H):
     r = np.sqrt(cv2.contourArea(bit) / cv2.contourArea(bas))
     r = min(r, 0.98)
     a = (1 - r ** t) / (1 - r)  # her adimda ayni oranda uzaklas
-    return cv2.getPerspectiveTransform(s.q, np.float32(bas * (1 - a) + bit * a))
+    return iceride_tut(cv2.getPerspectiveTransform(s.q, np.float32(bas * (1 - a) + bit * a)), s, W, H)
 
 
 def renk(im, tarz, no):
@@ -441,6 +455,7 @@ def yukle(yol):
             oranlar.append(im.shape[1] / im.shape[0] if im is not None else 0.75)
         kayip = lambda o, b: 1 - min(o * BOYUT[b][1] / BOYUT[b][0], BOYUT[b][0] / BOYUT[b][1] / o)
         plan["boyut"] = min(BOYUT, key=lambda b: sum(round(kayip(o, b), 2) for o in oranlar))
+        plan.setdefault("kart_olsun", True)
         print("boyut:", plan["boyut"])
         for k, o in enumerate(oranlar):
             if kayip(o, plan["boyut"]) > 0.12:
@@ -470,6 +485,19 @@ def kesilen(s, W, H):
     return cikan
 
 
+def havada(plan, s, W, H):
+    """Gercek bir yuzeye oturmayan fotolar: 'kart' ya da kart gibi dumduz dikdortgen 'yuzey'. Video sahneleri sayilmaz."""
+    cikan = []
+    for k, (x, f) in enumerate(zip(s, plan["fotolar"])):
+        if x.q is None or x.video:
+            continue
+        (ax, ay), (bx, by), (cx, cy), (dx, dy) = x.q / [x.w, x.h]
+        duz = max(abs(ay - by), abs(cy - dy), abs(ax - dx), abs(bx - cx)) < 0.004
+        if "kart" in f or (duz and abs(x.qw / x.qh / (W / H) - 1) < 0.02):
+            cikan.append(k + 1)
+    return cikan
+
+
 def sahnele(plan, kok, W, H):
     s = [Sahne(f, kok, W / H, k == 0) for k, f in enumerate(plan["fotolar"])]
     for k, x in enumerate(s):
@@ -480,14 +508,20 @@ def sahnele(plan, kok, W, H):
         if max(x.qw / x.w, x.qh / x.h) < 0.08:
             print(f"UYARI {k + 1}. foto: yuzey cok kucuk, ilk sicramada cevresi bulanik gorunur")
         p = x.q / [x.w, x.h]
+        if np.ptp(p[:, 0]) > 0.85 or np.ptp(p[:, 1]) > 0.85:
+            print(f"UYARI {k + 1}. foto: yuzey neredeyse butun kareyi kapliyor, kamera acilmaz; en cok %80 yap")
         if p.min() < 0 or p.max() > 1:
             print(f"UYARI {k + 1}. foto: yuzey karenin disina tasiyor; 'odak' ile kesimi kaydir")
+    kartlar = havada(plan, s, W, H)
+    if kartlar and not plan.get("kart_olsun"):
+        print(f"UYARI {', '.join(map(str, kartlar))}. foto: icindeki foto havada duran duz bir kart. Gercek bir yuzey sec "
+              "(tablo, cam, ekran, kapi paneli, duvar), gerekirse 'odak' ile kesimi kaydir. En cok 1 kart olabilir")
     if any(f.get("tam") for f in plan["fotolar"]) and kesilen(s, W, H):
         print(f"UYARI {', '.join(map(str, kesilen(s, W, H)))}. foto: icindeki foto kesiliyor ya da yamuk duruyor; 'kart' kullan")
     if plan.get("yazi") == "yan":
         by = plan.get("baslik_y", 50) / 100
         for k, x in enumerate(s):  # sabit yan yazi kucuk karenin ustune gelmesin
-            if x.q is not None and x.qw / x.w < 0.3:
+            if "kart" in plan["fotolar"][k] and x.qw / x.w < 0.3:
                 (x0, y0), (x1, y1) = (x.q / [x.w, x.h]).min(0), (x.q / [x.w, x.h]).max(0)
                 if y0 < by + 0.02 and y1 > by - 0.02 and (x0 < 0.24 or x1 > 0.76):
                     print(f"UYARI {k + 1}. foto: kare yandaki yazinin ustune geliyor; yukari ya da asagi al")
@@ -560,8 +594,13 @@ def main():
     if a.is_ == "kare":
         ks = [cv2.resize(yaz_ustune(cercevele(kare_ciz(s, i, 1, W, H, tarz), plan), yazi_kati(plan, i, CW, CH)), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA)
               for i in range(len(s))]
-        return yaz(a.cikti or "kareler.jpg", np.hstack(ks))
+        while len(ks) > 4 and len(ks) % 4:
+            ks.append(np.zeros_like(ks[0]))
+        return yaz(a.cikti or "kareler.jpg", np.vstack([np.hstack(ks[k:k + 4]) for k in range(0, len(ks), 4)]))
 
+    if len(havada(plan, s, W, H)) > 1 and not plan.get("kart_olsun"):
+        sys.exit("Video cikmadi: birden fazla foto gercek yuzeye oturmuyor (ustteki UYARI). Yerlerini degistir. "
+                 "Kisi duz kart istediyse plana \"kart_olsun\": true yaz")
     fps, cizelge = zaman(plan, len(s))
     toplam = sum(c[2] for c in cizelge)
     cikti = a.cikti or os.path.join(kok, plan.get("cikti", "2026-wrapped.mp4"))
