@@ -224,7 +224,9 @@ def yazi_kati(plan, i, W, H):
     f, baslik = plan["fotolar"][i], plan.get("baslik")
     if plan.get("yazi") == "yan":  # solda ve sagda ince, sabit yazi; ay varsa sagda ay durur
         p = list(baslik) if isinstance(baslik, list) else [baslik or ""]
-        sol, sag = (" ".join(p).strip(), f["ay"]) if f.get("ay") else (p + [""])[:2]
+        sol, sag = (p + [""])[:2]
+        if any(x.get("ay") for x in plan["fotolar"]):  # ayi bilinmeyen fotoda sag bos kalir
+            sag = f.get("ay", "")
         if not (sol or sag):
             return None
         kat, golge = Image.new("RGBA", (W, H), (0, 0, 0, 0)), Image.new("RGBA", (W, H), (0, 0, 0, 0))

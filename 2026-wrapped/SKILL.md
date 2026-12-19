@@ -30,11 +30,11 @@ Fotoğraflara bakmadan önce şu dört soruyu **tek mesajda**, seçenekleriyle s
    c) 4:3 ama siyah dikey çerçeve içinde (Story ve TikTok için): `"boyut":"4:3","cerceve":"9:16"`
    d) Gönderi `"4:5"`, kare `"1:1"`, geniş `"16:9"`
 2. **Yazı?**
-   a) Solda "my 2026", sağda "wrapped", ince yazı: `"yazi":"yan"`
+   a) Solda "my 2026", sağda fotoğrafın ayı, ince yazı: `"yazi":"yan"`
    b) Ortada küçük daktilo yazısı: `"yazi":"kucuk"`
    c) Açılışta büyük başlık: `"yazi":"buyuk"`
    d) Kendi yazısı ya da hiç yazı yok (`baslik` yazma)
-3. **Ay adları yazsın mı?** a) Hayır b) Evet (`yan` yazıda sağ tarafta ay durur)
+3. **Ay adları yazsın mı?** a) Evet, her fotoğrafa `"ay":"mart"` gibi küçük harfle b) Hayır (`yan` yazıda sağda "wrapped" durur)
 4. **Şarkı?**
    a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":3`
    b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1,2-1,5 saniye sürecek `vurus` değerini seç
