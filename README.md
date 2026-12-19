@@ -18,6 +18,8 @@ Her fotoğraf bir sonrakinin içinde bir yere oturuyor: tabloya, pencereye, ekra
 2. **Tam ekran 9:16:** 6-12 fotoğraf, ay adı yok. Fotoğrafların çoğu dikeyse bunu seç.
 3. **12 ay:** her fotoğrafta ayının adı yazar, january'den december'a. Bunun için **12 fotoğraf** gerekir. Ocaktan aralığa sırayla ekle, Claude ayları bu sıraya göre yazar.
 
+Fotoğrafların arasına **1-2 kısa video** da koyabilirsin: konser, deniz, doğum günü. Sırası gelince canlı oynar, küçülünce de oynamaya devam eder.
+
 ## Kod bilmeden: Claude uygulaması
 
 1. Claude'da kod çalıştırma özelliği açık olsun (Ayarlar içinde, yetenekler bölümünde).

@@ -77,10 +77,37 @@ def kavis_maske(w, h, kavis):
     return m
 
 
+def video_ac(yol, kes_, bas=0.0, en_cok=6.0):
+    """Kisa videoyu saniyede 30 kesilmis kare olarak al (bellek icin jpg halinde)."""
+    v = cv2.VideoCapture(yol)
+    fps = v.get(cv2.CAP_PROP_FPS) or 30
+    cikan, k = [], 0
+    while len(cikan) < en_cok * 30:
+        ok, im = v.read()
+        if not ok:
+            break
+        while k / fps >= bas + len(cikan) / 30 and len(cikan) < en_cok * 30:
+            im_ = kes_(im)
+            if im_.shape[0] > 1920:
+                o = 1920 / im_.shape[0]
+                im_ = cv2.resize(im_, None, fx=o, fy=o, interpolation=cv2.INTER_AREA)
+            cikan.append(cv2.imencode(".jpg", im_, [cv2.IMWRITE_JPEG_QUALITY, 96])[1])
+        k += 1
+    if not cikan:
+        sys.exit(f"{yol}: video acilamadi")
+    return cikan
+
+
 class Sahne:
     def __init__(self, f, kok, oran, ilk):
         self.ad = f["src"]
-        im = kes(foto_ac(os.path.join(kok, f["src"])), oran, f.get("odak", [50, 50]), f.get("yakin", 1.0))
+        yol, kes_ = os.path.join(kok, f["src"]), lambda x: kes(x, oran, f.get("odak", [50, 50]), f.get("yakin", 1.0))
+        self.video, self.ay_kat = None, None
+        if yol.lower().endswith((".mp4", ".mov", ".m4v", ".webm")):
+            self.video = video_ac(yol, kes_, f.get("video_bas", 0.0))
+            im = cv2.imdecode(self.video[0], 1)
+        else:
+            im = kes_(foto_ac(yol))
         k = 3200 / im.shape[0]
         self.im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else im
         self.h, self.w = self.im.shape[:2]
@@ -116,6 +143,15 @@ class Sahne:
         orta = float(np.median(g[ic > 0]))
         self.yansima = np.clip(g - orta, 0, 1)
         self.golge = np.clip(cv2.GaussianBlur(g, (0, 0), max(1, self.qw / 250)) / max(orta, 0.05), 0.35, 1.25)
+
+    def oynat(self, n):
+        """Video sahnesinde n. kareye gec (30 fps); bitince son karede kalir."""
+        im = cv2.imdecode(self.video[min(n, len(self.video) - 1)], 1)
+        if im.shape[:2] != (self.h, self.w):
+            im = cv2.resize(im, (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+        if self.ay_kat:
+            im = (im * (1 - self.ay_kat[0]) + self.ay_kat[1] * self.ay_kat[0]).astype(np.uint8)
+        self.im = im
 
     def pencere(self, W, H):
         """Onceki karenin yuzeye sigan parcasi (W x H icinde): x0, y0, x1, y1."""
@@ -246,6 +282,8 @@ def ay_bas(s, f, plan, W, H):
     r = np.array(golge).astype(np.float32)
     a = r[..., 3:] / 255
     s.im = (s.im * (1 - a) + r[..., 2::-1] * a).astype(np.uint8)
+    if s.video:
+        s.ay_kat = (a, r[..., 2::-1])
 
 
 def yazi_kati(plan, i, W, H):
@@ -500,7 +538,23 @@ def main():
     no = 0
     yazilar = [yazi_kati(plan, i, CW, CH) for i in range(len(s))]  # yeni ay, o fotoya sicrama baslayinca gelir
     akici = plan.get("hareket") in ("akici", "film")  # ay, gecisin ortasinda degisir
+    gecen, basla = 0, {}
     for i, t, adet in cizelge:
+        oynayan = []
+        for k, x in enumerate(s[:i + 1]):  # video, kendi gecisi baslayinca oynar ve kuculurken de surer
+            if x.video:
+                b = basla.setdefault(k, gecen)
+                if (gecen - b) * 30 / fps < len(x.video):
+                    oynayan.append((x, b))
+        if oynayan:
+            for n in range(gecen, gecen + adet):
+                for x, b in oynayan:
+                    x.oynat(int((n - b) * 30 / fps))
+                ff.stdin.write(yaz_ustune(cercevele(kare_ciz(s, i, t, W, H, tarz, no), plan),
+                                          yazilar[i - 1 if akici and i and t < 0.5 else i]).tobytes())
+            gecen, no = gecen + adet, no + 1
+            continue
+        gecen += adet
         im = yaz_ustune(cercevele(kare_ciz(s, i, t, W, H, tarz, no), plan), yazilar[i - 1 if akici and i and t < 0.5 else i]).tobytes()
         for _ in range(adet):
             ff.stdin.write(im)

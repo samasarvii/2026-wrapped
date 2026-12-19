@@ -56,6 +56,11 @@ Köşelerin içinde önde duran kol, saç, yaprak olmasın; varsa `ortu` ekle.
 **Uygun yüzey yoksa düz kart** (`kart`): önceki fotoğrafı gökyüzü, duvar gibi sakin bir yere küçük bir fotoğraf olarak koy, genişliği %18. Arkasıyla aynı renkte olup kaybolmasın.
 İkisinde de hiçbir yüz kapanmasın ve ortadaki yazı içerideki yüzün üstüne gelmesin. Çok yandan görünen ekranı kullanma.
 
+**Kişi video da verdiyse** onu fotoğraf gibi sıraya koy: `"src": "konser.mp4"`. Video kendi sırası gelince oynar, küçülüp sonraki fotoğrafın içine girince de oynamaya devam eder, bitince son karesinde kalır. Sesi kullanılmaz.
+- Tam ekrana oturması yaklaşık 1,4 saniye sürer. En hareketli anı bundan sonraya denk getir: `"video_bas"` videonun kaçıncı saniyesinden başlayacağıdır. En çok 6 saniyesi kullanılır.
+- Kamera ve insanlar kıpırdadığı için videonun içindeki yüzeyler kayar. Önceki fotoğrafı orada yüzeye değil, gökyüzü gibi boş bir köşeye `kart` olarak koy ve video boyunca yüze gelmediğine bak.
+- En çok bir iki video koy, gerisi fotoğraf kalsın. 12 ay versiyonunda video da bir ay sayılır.
+
 **2. Sırala.** Fotoğrafları kişinin attığı sırada kullan, sırayı kendin değiştirme. Klasör verdiyse dosya adı sırasını al.
 12 ay versiyonunda ilk fotoğraf ocak, sonuncu aralıktır. Kişi ayları kendisi söylerse fotoğrafları o aylara göre diz. Diğer versiyonlarda `ay` yazma.
 Sırayı kişiye kısa bir liste olarak göster ("1. ocak: kafe, 2. şubat: konser") ve onayını al; ay yanlışsa söylesin, düzelt.
@@ -99,6 +104,7 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 | `cam` | 0.3-0.7: ekranın ya da camın parlaması üstte kalır |
 | `baski` | 0.7-0.9: kumaşın kıvrımı, kâğıdın gölgesi fotoğrafa geçer |
 | `ortu` | Yüzeyin önündeki parmak, saç, yaprak. Çokgeni nesnenin içinden çiz |
+| `video_bas` | `src` video ise (mp4, mov) kaçıncı saniyeden başlasın |
 | `bekle` | O fotoğrafta fazladan durulacak saniye |
 
 ## Kişi düzeltme isterse
