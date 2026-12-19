@@ -443,6 +443,19 @@ def yukle(yol):
     return plan, kok, W, H
 
 
+def havada(plan, s, W, H):
+    """Gercek bir yuzeye oturmayan fotolar: 'kart' ya da kart gibi dumduz dikdortgen 'yuzey'. Video sahneleri sayilmaz."""
+    cikan = []
+    for k, (x, f) in enumerate(zip(s, plan["fotolar"])):
+        if x.q is None or x.video:
+            continue
+        (ax, ay), (bx, by), (cx, cy), (dx, dy) = x.q / [x.w, x.h]
+        duz = max(abs(ay - by), abs(cy - dy), abs(ax - dx), abs(bx - cx)) < 0.004
+        if "kart" in f or (duz and abs(x.qw / x.qh / (W / H) - 1) < 0.02):
+            cikan.append(k + 1)
+    return cikan
+
+
 def sahnele(plan, kok, W, H):
     s = [Sahne(f, kok, W / H, k == 0) for k, f in enumerate(plan["fotolar"])]
     for k, x in enumerate(s):
@@ -455,6 +468,10 @@ def sahnele(plan, kok, W, H):
         p = x.q / [x.w, x.h]
         if p.min() < 0 or p.max() > 1:
             print(f"UYARI {k + 1}. foto: yuzey karenin disina tasiyor; 'odak' ile kesimi kaydir")
+    kartlar = havada(plan, s, W, H)
+    if kartlar and not plan.get("kart_olsun"):
+        print(f"UYARI {', '.join(map(str, kartlar))}. foto: icindeki foto havada duran duz bir kart. Gercek bir yuzey sec "
+              "(tablo, cam, ekran, kapi paneli, duvar), gerekirse 'odak' ile kesimi kaydir. En cok 1 kart olabilir")
     if plan.get("yazi") == "yan":
         for x, f in zip(s, plan["fotolar"]):
             if f.get("ay"):
@@ -527,6 +544,9 @@ def main():
               for i in range(len(s))]
         return yaz(a.cikti or "kareler.jpg", np.hstack(ks))
 
+    if len(havada(plan, s, W, H)) > 1 and not plan.get("kart_olsun"):
+        sys.exit("Video cikmadi: birden fazla foto gercek yuzeye oturmuyor (ustteki UYARI). Yerlerini degistir. "
+                 "Kisi duz kart istediyse plana \"kart_olsun\": true yaz")
     fps, cizelge = zaman(plan, len(s))
     toplam = sum(c[2] for c in cizelge)
     cikti = a.cikti or os.path.join(kok, plan.get("cikti", "2026-wrapped.mp4"))

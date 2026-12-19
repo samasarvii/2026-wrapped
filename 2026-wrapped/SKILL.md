@@ -1,6 +1,6 @@
 ---
 name: 2026-wrapped
-description: Kişinin kendi fotoğraflarından yıl özeti videosu yapar. Her fotoğraf bir sonraki fotoğrafın içinde küçük bir kart olarak ya da bir ekranda, aynada, kâğıtta çıkar ve kamera şarkının ritmiyle geriye doğru açılır. "2026 wrapped", "yılımı özetle", "iç içe fotoğraf videosu", "fotoğraflarımdan Reel" gibi isteklerde kullan.
+description: Kişinin kendi fotoğraflarından yıl özeti videosu yapar. Her fotoğraf bir sonraki fotoğrafın içindeki bir ekranda, aynada, tabloda, kapıda ya da duvarda çıkar ve kamera şarkının ritmiyle geriye doğru açılır. "2026 wrapped", "yılımı özetle", "iç içe fotoğraf videosu", "fotoğraflarımdan Reel" gibi isteklerde kullan.
 ---
 
 # 2026 Wrapped
@@ -49,16 +49,25 @@ Fotoğraflara `"ay":"january"` gibi İngilizce ve küçük harfle yaz.
 ## Çalışma sırası
 
 **1. Tanı.** Her fotoğrafı tek tek aç. İki şeyi not et: kimin yüzü nerede, ve karede başka bir fotoğrafın durabileceği bir yer var mı.
-**Önce gerçek bir yüzey ara** (`yuzey`). Fotoğraf sahnenin parçası gibi durunca video çok daha etkileyici oluyor. Sırayla bak:
-- Duvardaki tablo ya da pano, pencere camı, ayna, parlak metal kapı, vitrin: `"cam": 0.1-0.45`. Yüz olan yerde düşük tut, parlama yüzde benek yapar.
-- Televizyon, laptop, telefon, konser sahnesindeki dev ekran: `"cam": 0.25`.
-- Düz duvar, tuğla, kapı paneli, kâğıt, baskılı kumaş: `"baski": 0.7`. Köşeleri duvarın eğimine uydur, tuğla çizgilerini takip et.
-- Küçük ama eğlenceli yerler: kulaklık, gözlük camı, arabanın koltuk başlığı.
-Yüzey kırpmada dışarıda kalıyorsa `odak` ile kesimi kaydır. Dar yüzeye ayakta duran, enine yüzeye yüzü yakın olan fotoğraf yakışır; `ic_odak` ile yüzü görünür tut.
-Köşelerin içinde önde duran kol, saç, yaprak olmasın; varsa `ortu` ekle.
+**Fotoğraf her zaman sahnedeki gerçek bir yüzeye oturur** (`yuzey`). Videonun bütün etkisi burada: önceki fotoğraf tabloda, camda, ekranda, kapıda gerçekten duruyormuş gibi görünmeli.
+Havada duran, kenarları hiçbir şeye değmeyen küçük dikdörtgen koyma. `wrapped.py` bunu yakalar ve birden fazlaysa videoyu çıkarmaz.
 
-**Uygun yüzey yoksa düz kart** (`kart`): önceki fotoğrafı gökyüzü, duvar gibi sakin bir yere küçük bir fotoğraf olarak koy, genişliği %18. Arkasıyla aynı renkte olup kaybolmasın.
-İkisinde de hiçbir yüz kapanmasın ve ortadaki yazı içerideki yüzün üstüne gelmesin. Çok yandan görünen ekranı kullanma.
+Her fotoğraf için bu listeden aşağı in, ilk uyanı seç:
+1. **Ekran, ayna, cam:** televizyon, laptop, telefon, sahnedeki dev ekran, ayna, pencerenin tek bir camı, vitrin, parlak metal kapı. `"cam": 0.1-0.45`. Yüz olan yerde 0.15'i geçme, parlama yüzde benek yapar.
+2. **Çerçevesi olan yer:** duvardaki tablo, pano, kapı kanadının paneli, dolap kapağı, tabela, menü, kitap sayfası. Köşeleri çerçevenin **iç kenarına** tam oturt.
+3. **Düz duvar:** tuğla, fayans, boyalı duvar, bahçe duvarı. Köşeleri tuğla ya da tavan çizgisinin eğimine uydur; duvar yandan görünüyorsa fotoğraf da yamuk olmalı. Düz duvarda `"baski": 0.7`; desenli, resimli ya da oymalı yüzeyde en çok 0.15, yoksa desen fotoğrafın içinden görünür.
+4. **Küçük ama eğlenceli yer:** kulaklık, gözlük camı, arabanın koltuk başlığı, çanta, kupa.
+
+Yer bulamadıysan:
+- Önce **bütün** fotoğrafa bak, kesilmiş haline değil. Panel, tablo ya da duvar kesimin dışında kaldıysa `odak` ile kesimi ona doğru kaydır. Kişinin yüzü ve omuzları rahat görünsün, yüz karenin en altına ya da kenarına sıkışmasın. İkisi birden sığmıyorsa başka bir yüzey seç.
+- Yüzey dikse dik, enineyse enine bir dört köşe çiz. Videonun oranına uydurma. Dar yüzeyde `ic_odak` ile yüzü görünür tut.
+- Yüzeyi doldur: panelin ortasına küçük bir kare değil, panelin tamamı. Çoğu yüzey karenin %15-30'u kadar geniş olur; daha büyüğü yoksa %9-10'luk düzgün bir çerçeve de olur.
+- Yüzey fotoğrafın kenarında kesiliyorsa köşeyi %100'de bitir, dışarı taşırma.
+
+Örnekler: kapının önünde duran biri → yandaki kapı kanadının uzun paneli, baştan aşağı. Serada duran biri → yanındaki tuğla duvar, duvarın eğimiyle. Restoranda oturan biri → arkasındaki tablonun içi. Asansör aynası → metal kapı. `ornek/plan.json` de böyle.
+
+Köşelerin içinde önde duran kol, saç, yaprak olmasın; varsa `ortu` ekle. Fotoğraf kişinin kolunun ya da bir lambanın arkasında kalınca en gerçekçi haline gelir. Hiçbir yüz kapanmasın ve ortadaki yazı içerideki yüzün üstüne gelmesin. Çok yandan görünen ekranı kullanma.
+**Düz kart** (`kart`) yalnızca video sahnesinde ve başka çare kalmayan en çok bir fotoğrafta olur.
 
 **Kişi video da verdiyse** onu fotoğraf gibi sıraya koy: `"src": "konser.mp4"`. Video kendi sırası gelince oynar, küçülüp sonraki fotoğrafın içine girince de oynamaya devam eder, bitince son karesinde kalır. Sesi kullanılmaz.
 - Tam ekrana oturması yaklaşık 1,4 saniye sürer. En hareketli anı bundan sonraya denk getir: `"video_bas"` videonun kaçıncı saniyesinden başlayacağıdır. En çok 6 saniyesi kullanılır.
@@ -68,10 +77,10 @@ Köşelerin içinde önde duran kol, saç, yaprak olmasın; varsa `ortu` ekle.
 **2. Sırala.** Fotoğrafları kişinin attığı sırada kullan, sırayı kendin değiştirme. Klasör verdiyse dosya adı sırasını al.
 12 ay versiyonunda ilk fotoğraf ocak, sonuncu aralıktır. Kişi ayları kendisi söylerse fotoğrafları o aylara göre diz. Diğer versiyonlarda `ay` yazma.
 
-**3. Yerleri işaretle.** `plan.json` yaz. Kart için merkezi ve genişliği, yüzey için dört köşeyi ver. `izgara` çıktısından dört köşeyi oku, `yakin` ile bak: solda çizdiğin çerçeve, sağda sonuç.
+**3. Yerleri işaretle.** `plan.json` yaz, her fotoğraf için yüzeyin dört köşesini ver. `izgara` çıktısından dört köşeyi oku, `yakin` ile bak: solda çizdiğin çerçeve, sağda sonuç.
 Fotoğraf yüzeyden taşmayana kadar düzelt. Çoğu yüzey iki üç deneme ister, atlama.
 
-**4. Kendin kontrol et.** `kare` ile bütün fotoğrafları yan yana çıkar ve bak; kişiye gösterip onay bekleme. Yüz kapanmış mı, yazı bir yüzün üstünde mi, fotoğraf yüzeyden taşmış mı, dar yüzeyde yüz kesilmiş mi? Varsa düzelt, tekrar bak.
+**4. Kendin kontrol et.** `kare` ile bütün fotoğrafları yan yana çıkar ve bak; kişiye gösterip onay bekleme. Yüz kapanmış mı, yazı bir yüzün üstünde mi, fotoğraf yüzeyden taşmış mı, havada duran kare var mı, dar yüzeyde yüz kesilmiş mi? Varsa düzelt, tekrar bak.
 
 **5. Teslim et.** `video` çalıştır. Videodan birkaç ara kare çıkarıp kendin bak, sonra dosyayı ver.
 Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Yanına 2-3 cümle yaz: hangi fotoğraf nerede, beğenmediği yeri söyleyebilir. Kişiye şarkıyı paylaşırken Instagram'da ekleyeceğini söyle.
@@ -97,16 +106,16 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Yanına 2-3 c
 
 | Fotoğraf alanı | Anlamı |
 | --- | --- |
-| `kart` | Düz fotoğraf kartı: `[merkez x, merkez y, genişlik]`, kesilmiş karenin yüzdesi |
-| `yuzey` | Kart yerine gerçek yüzey. Dört köşe, kesilmiş karenin yüzdesi. İçerideki fotoğrafın sol üst, sağ üst, sağ alt, sol alt köşesi |
+| `kart` | Yalnızca video sahnesinde, gökyüzü gibi boş yere. Düz fotoğraf kartı: `[merkez x, merkez y, genişlik]`, kesilmiş karenin yüzdesi |
+| `yuzey` | Gerçek yüzey, her fotoğrafta bunu kullan. Dört köşe, kesilmiş karenin yüzdesi. İçerideki fotoğrafın sol üst, sağ üst, sağ alt, sol alt köşesi |
 | `ay` | Fotoğrafın ayı: `"march"`. `yan` yazıda fotoğrafın içine yazılır ve onunla birlikte küçülür; kart üstüne gelmesin. Yüzü ya da yüzeyi kapatıyorsa o fotoğrafa `ay_yer` ver |
-| `odak`, `yakin` | Dikey kesimin ortası (%) ve sıkılığı. Değişirse köşeleri yeniden oku |
+| `odak`, `yakin` | Kesimin ortası (soldan ve üstten %) ve sıkılığı. Dikey fotoğraf 4:3 kesilirken yalnızca ikinci sayı işe yarar. Değişirse köşeleri yeniden oku |
 | `ic_odak` | Yüzeyde önceki fotoğrafın neresi görünsün. Yüzü buraya getir |
 | `kavis` | Köşe yuvarlaklığı: telefon 15-25, yuvarlak ayna ya da gözlük camı 100 |
 | `oran` | Çok yatık duran yüzeyin gerçek en/boy oranı (telefon 0.5) |
 | `cam` | 0.3-0.7: ekranın ya da camın parlaması üstte kalır |
 | `baski` | 0.7-0.9: kumaşın kıvrımı, kâğıdın gölgesi fotoğrafa geçer |
-| `ortu` | Yüzeyin önündeki parmak, saç, yaprak. Çokgeni nesnenin içinden çiz |
+| `ortu` | Yüzeyin önündeki parmak, saç, yaprak. Çokgen listesi, kesilmiş karenin yüzdesi: `[[x1,y1, x2,y2, x3,y3], ...]`. Çokgeni nesnenin içinden çiz |
 | `video_bas` | `src` video ise (mp4, mov) kaçıncı saniyeden başlasın |
 | `bekle` | O fotoğrafta fazladan durulacak saniye |
 

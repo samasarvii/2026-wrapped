@@ -10,7 +10,7 @@
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
-Her fotoğraf bir sonrakinin içinde bir yere oturuyor: tabloya, pencereye, ekrana, duvara. Uygun yer yoksa küçük bir kart oluyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+Her fotoğraf bir sonrakinin içinde bir yere oturuyor: tabloya, pencereye, ekrana, duvara. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
 
 ## Üç versiyon var
 
@@ -53,8 +53,8 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 ## Hangi fotoğraflar güzel durur?
 
 - Yüzünün net olduğu bir açılış fotoğrafı
-- İçinde sakin bir yer olanlar: duvar, masa, gökyüzü, koyu bir kıyafet. Önceki fotoğraf oraya yerleşiyor
-- Ekran, ayna, çerçeve ya da kâğıt görünüyorsa daha da güzel
+- Arkanda ekran, ayna, tablo, pencere, kapı ya da düz bir duvar görünenler. Önceki fotoğraf oraya yerleşiyor
+- Yalnızca yüzünün göründüğü yakın çekimlerden en çok bir iki tane
 - Çoğu yataysa 4:3, çoğu dikeyse 9:16 seç
 
 ## Beğenmediğin yeri söyle
