@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 BOYUT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080), "3:4": (1080, 1440), "4:3": (1440, 1080),
          "16:9": (1920, 1080)}
+ANI = 0.4  # ic foto ilk adimda ekranin bundan azini kapliyorsa gecis yumusatilir
 
 def ffmpeg_bul():
     """Bilgisayardaki ffmpeg, yoksa imageio-ffmpeg paketinin getirdigi."""
@@ -165,7 +166,7 @@ def kose(x0, y0, x1, y1):
     return np.float32([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
 
 
-def ciz(sahneler, i, M, W, H):
+def ciz(sahneler, i, M, W, H, ucus=None):
     """i. sahneyi (foto pikseli -> ekran donusumu M) icindeki tum fotolarla W x H olarak ciz."""
     s = sahneler[i]
     kaynak, K = s.im, np.eye(3)
@@ -180,13 +181,19 @@ def ciz(sahneler, i, M, W, H):
     if i == 0:
         return dis
     hedef = cv2.perspectiveTransform(s.q[None], M)[0]
+    o, g = sahneler[i - 1], 1.0
+    pen = s.pencere(o.w, o.h)
+    if ucus is not None:  # foto tam ekrandan kuculerek yuzeye iner; g: 0 tam foto, 1 yuzeye oturmus
+        yer, g = ucus
+        N = cv2.getPerspectiveTransform(kose(*pen), np.float32(yer * (1 - g) + hedef * g))
+        pen = [a * (1 - g) + b * g for a, b in zip((0, 0, o.w, o.h), pen)]
+        hedef = cv2.perspectiveTransform(kose(*pen)[None], N)[0]
     x0, y0 = np.floor(hedef.min(0)).astype(int) - 2
     x1, y1 = np.ceil(hedef.max(0)).astype(int) + 2
     x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, W), min(y1, H)
     if x1 - x0 < 2 or y1 - y0 < 2:
         return dis
-    o = sahneler[i - 1]
-    N = cv2.getPerspectiveTransform(kose(*s.pencere(o.w, o.h)), hedef - np.float32([x0, y0]))
+    N = cv2.getPerspectiveTransform(kose(*pen), hedef - np.float32([x0, y0]))
     ic = ciz(sahneler, i - 1, N, x1 - x0, y1 - y0).astype(np.float32) / 255
     mw, mh = max(8, int(s.qw)), max(8, int(s.qh))
     olc = min(1.0, 2000 / max(mw, mh))
@@ -198,11 +205,11 @@ def ciz(sahneler, i, M, W, H):
     isik = lambda kat: cv2.warpPerspective(kat, T, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR,
                                            borderMode=cv2.BORDER_REPLICATE)[..., None]
     if s.ortu is not None:
-        a = a * (1 - isik(s.ortu).astype(np.float32) / 255)
+        a = a * (1 - g * isik(s.ortu).astype(np.float32) / 255)
     if s.baski:
-        ic = ic * (1 + s.baski * (isik(s.golge) - 1))
+        ic = ic * (1 + g * s.baski * (isik(s.golge) - 1))
     if s.cam:
-        ic = 1 - (1 - ic) * (1 - np.clip(s.cam * isik(s.yansima), 0, 1))
+        ic = 1 - (1 - ic) * (1 - np.clip(g * s.cam * isik(s.yansima), 0, 1))
     alt = dis[y0:y1, x0:x1].astype(np.float32)
     dis[y0:y1, x0:x1] = np.clip(alt * (1 - a) + np.clip(ic, 0, 1) * 255 * a, 0, 255).astype(np.uint8)
     return dis
@@ -223,17 +230,27 @@ def iceride_tut(M, s, W, H):
 
 
 def gorunum(sahneler, i, t, W, H):
-    """i. fotoda kamera konumu. t=0: yuzeydeki foto tam onceki karedeki yerinde, t=1: foto i tam ekran."""
+    """i. fotoda kamera konumu ve icteki fotonun istenen yeri. t=0: ic foto onceki karedeki yerinde, t=1: foto i tam ekran."""
     s = sahneler[i]
     son = np.diag([W / s.w, H / s.h, 1.0])
     if t >= 1 or i == 0:
-        return son
+        return son, None
     bas = kose(*s.pencere(W, H))
     bit = cv2.perspectiveTransform(s.q[None], son)[0]
     r = np.sqrt(cv2.contourArea(bit) / cv2.contourArea(bas))
     r = min(r, 0.98)
     a = (1 - r ** t) / (1 - r)  # her adimda ayni oranda uzaklas
-    return iceride_tut(cv2.getPerspectiveTransform(s.q, np.float32(bas * (1 - a) + bit * a)), s, W, H)
+    yer = np.float32(bas * (1 - a) + bit * a)
+    return iceride_tut(cv2.getPerspectiveTransform(s.q, yer), s, W, H), yer
+
+
+def ani_mi(sahneler, i, W, H):
+    """Dar ya da kenardaki yuzeyde ic foto ilk adimda ekranin ne kadarini kaplar? Azsa gecis kesme gibi gorunur."""
+    M, yer = gorunum(sahneler, i, 0.118, W, H)
+    if yer is None:
+        return 1.0
+    q = cv2.perspectiveTransform(sahneler[i].q[None], M)[0]
+    return cv2.intersectConvexConvex(q, kose(0, 0, W, H))[0] / (W * H)
 
 
 def renk(im, tarz, no):
@@ -395,7 +412,12 @@ def yaz_ustune(im, kat):
 
 
 def kare_ciz(sahneler, i, t, W, H, tarz, no=0):
-    b = ciz(sahneler, i, gorunum(sahneler, i, t, W * KAT, H * KAT), W * KAT, H * KAT)
+    M, yer = gorunum(sahneler, i, t, W * KAT, H * KAT)
+    ucus = None
+    if yer is not None and ani_mi(sahneler, i, W, H) < ANI:
+        g = min(1.0, t / 0.765)
+        ucus = (yer, g * g * (3 - 2 * g))
+    b = ciz(sahneler, i, M, W * KAT, H * KAT, ucus)
     return renk(cv2.resize(b, (W, H), interpolation=cv2.INTER_AREA), tarz, no)
 
 
