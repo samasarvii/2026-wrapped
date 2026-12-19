@@ -4,7 +4,7 @@
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
-Her fotoğraf bir sonrakinin içinde bir yere yerleşiyor: laptop ekranı, ayna, gözlük camı, tişört, masadaki kâğıt. Kamera ritimle geriye sıçrıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+Her fotoğraf bir sonrakinin içinde bir yere yerleşiyor: laptop ekranı, ayna, gözlük camı, tişört, masadaki kâğıt. Kamera ritimle geriye sıçrıyor, yılın tek videoda akıyor. Açılışta "2026 Wrapped" başlığı, her fotoğrafta ayı yazıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
 
 ## Kod bilmeden: Claude uygulaması
 
@@ -42,11 +42,15 @@ Hepsinde ekran olması gerekmiyor. Birkaç tanesinde olması yeter.
 
 > Daha hızlı geçsin.
 
+> Başlıkta benim adım yazsın.
+
 > Gece fotoğrafları çok, flaş görünümü yap.
 
 ## Müzik
 
 Video sessiz geliyor. Şarkıyı paylaşırken Instagram'da ekle. Seçtiğin şarkının temposunu (BPM) Claude'a söylersen geçişler ona göre ayarlanır.
+
+Yazı fontları Bodoni Moda ve Archivo, ikisi de açık lisanslı (SIL OFL, metinleri `font` klasöründe).
 
 ---
 

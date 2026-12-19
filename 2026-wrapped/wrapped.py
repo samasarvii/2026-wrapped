@@ -12,7 +12,7 @@ plan.json alanlari SKILL.md icinde.
 import argparse, json, os, shutil, subprocess, sys
 import cv2
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 BOYUT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080)}
 
@@ -199,6 +199,69 @@ def renk(im, tarz, no):
     return np.clip((f + g) * 255, 0, 255).astype(np.uint8)
 
 
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "font")
+KREM, BORDO, ALTIN = (239, 239, 201), (100, 0, 23), (226, 184, 92)
+
+
+def font(ad, boy):
+    return ImageFont.truetype(os.path.join(FONT, ad + ".ttf"), int(boy))
+
+
+def sigdir(d, yazi, ad, boy, en):
+    """Yazi en'e sigana kadar kucult."""
+    f = font(ad, boy)
+    gen = d.textlength(yazi, font=f)
+    return f if gen <= en else font(ad, boy * en / gen)
+
+
+def yazi_kati(plan, i, W, H):
+    """i. fotonun ustune gelecek yazi (RGBA) ya da None. Acilista baslik, her fotoda ay etiketi."""
+    f, baslik = plan["fotolar"][i], plan.get("baslik") if i == 0 else None
+    if not baslik and not f.get("ay"):
+        return None
+    kat = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(kat)
+    if baslik:  # iki satir: kalin krem + italik altin
+        ust, alt = (list(baslik) + [""])[:2] if isinstance(baslik, list) else (baslik.split(" ", 1) + [""])[:2]
+        y = plan.get("baslik_y", 9) / 100 * H
+        fu, fa = sigdir(d, ust, "BodoniModa-Kalin", W * 0.33, W * 0.84), sigdir(d, alt or " ", "BodoniModa-Italik", W * 0.2, W * 0.8)
+        ub = d.textbbox((W / 2, y), ust, font=fu, anchor="mt")
+        satir = [(W / 2, y, ust, fu, KREM)]
+        if alt:
+            satir.append((W / 2, ub[3] + W * 0.035, alt, fa, ALTIN))
+        son = d.textbbox(satir[-1][:2], satir[-1][2], font=satir[-1][3], anchor="mt")[3]
+        # ustten asagi acilan koyuluk: yazi acik gokyuzunde de okunur, bant gibi durmaz
+        yy = np.arange(H, dtype=np.float32)
+        g = 135 * np.clip((son + W * 0.2 - yy) / (son + W * 0.2 - y), 0, 1) ** 1.2
+        g = Image.fromarray(np.repeat(g[:, None], W, 1).astype(np.uint8))
+        kat.paste((50, 2, 14, 255), (0, 0), g)
+        golge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for x, yy, m, fn, _ in satir:
+            ImageDraw.Draw(golge).text((x, yy + W * 0.006), m, font=fn, anchor="mt", fill=(20, 0, 6, 200))
+        kat.alpha_composite(golge.filter(ImageFilter.GaussianBlur(W * 0.01)))
+        d = ImageDraw.Draw(kat)
+        for x, yy, m, fn, renk_ in satir:
+            d.text((x, yy), m, font=fn, anchor="mt", fill=renk_ + (255,))
+    if f.get("ay"):  # krem kagit etiket, bordo yazi: her zeminde okunur
+        ax, ay = f.get("ay_yer") or plan.get("ay_yer", [7, 62])
+        fn = font("Archivo-Kalin", W * 0.062)
+        x, y, p = ax / 100 * W, ay / 100 * H, W * 0.026
+        x = min(x, W * 0.88 - d.textlength(f["ay"], font=fn) - 2 * p)  # sagda Instagram dugmeleri var
+        kutu = (x, y, x + d.textlength(f["ay"], font=fn) + 2 * p, y + W * 0.098)
+        golge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(golge).rectangle((kutu[0], kutu[1] + 6, kutu[2], kutu[3] + 8), fill=(20, 0, 6, 130))
+        kat.alpha_composite(golge.filter(ImageFilter.GaussianBlur(W * 0.01)))
+        d = ImageDraw.Draw(kat)
+        d.rectangle(kutu, fill=KREM + (255,))
+        d.text((x + p, y + W * 0.049), f["ay"], font=fn, anchor="lm", fill=BORDO + (255,))
+    k = np.array(kat).astype(np.float32)
+    return k[..., 2::-1], k[..., 3:] / 255
+
+
+def yaz_ustune(im, kat):
+    return im if kat is None else (im * (1 - kat[1]) + kat[0] * kat[1]).astype(np.uint8)
+
+
 def kare_ciz(sahneler, i, t, W, H, tarz, no=0):
     b = ciz(sahneler, i, gorunum(sahneler, i, t, W * KAT, H * KAT), W * KAT, H * KAT)
     return renk(cv2.resize(b, (W, H), interpolation=cv2.INTER_AREA), tarz, no)
@@ -209,7 +272,7 @@ def zaman(plan, n):
     fps, adim, ak = plan.get("fps", 30), plan.get("adim", 5), plan.get("adim_kare", 3)
     vurus = 60 / plan.get("bpm", 120) * plan.get("vurus", 2)  # iki oturma arasi, saniye
     bekle = [f.get("bekle", 0) for f in plan["fotolar"]]
-    inis, t = [], plan.get("ilk_bekle", vurus)
+    inis, t = [], plan.get("ilk_bekle", vurus * (2 if plan.get("baslik") else 1))  # baslik okunsun
     for k in range(1, n):
         inis.append(round(t * fps))
         t += vurus + bekle[k]
@@ -309,7 +372,7 @@ def main():
         return yaz(a.cikti or "yakin.jpg", np.hstack([ham, dolu]))
 
     if a.is_ == "kare":
-        ks = [cv2.resize(kare_ciz(s, i, 1, W, H, tarz), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA)
+        ks = [cv2.resize(yaz_ustune(kare_ciz(s, i, 1, W, H, tarz), yazi_kati(plan, i, W, H)), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA)
               for i in range(len(s))]
         return yaz(a.cikti or "kareler.jpg", np.hstack(ks))
 
@@ -322,8 +385,9 @@ def main():
                            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                            "-movflags", "+faststart", cikti], stdin=subprocess.PIPE)
     no = 0
+    yazilar = [yazi_kati(plan, i, W, H) for i in range(len(s))]  # yeni ay, o fotoya sicrama baslayinca gelir
     for i, t, adet in cizelge:
-        im = kare_ciz(s, i, t, W, H, tarz, no).tobytes()
+        im = yaz_ustune(kare_ciz(s, i, t, W, H, tarz, no), yazilar[i]).tobytes()
         for _ in range(adet):
             ff.stdin.write(im)
         no += 1

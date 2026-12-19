@@ -17,7 +17,7 @@ python3 -m pip install opencv-python-headless numpy pillow pillow-heif imageio-f
 ```
 
 Windows'ta `python3` yerine `python -X utf8` yaz. Sistem "externally managed" hatası verirse bir venv aç ve oraya kur.
-Kurulumu `ornek/plan.json` ile `video` komutunu çalıştırarak sınayabilirsin (4,5 sn'lik video çıkmalı).
+Kurulumu `ornek/plan.json` ile `video` komutunu çalıştırarak sınayabilirsin (5,5 sn'lik video çıkmalı).
 Fotoğraflar sohbette yalnızca görüntü olarak duruyor ve dosya olarak bulunmuyorsa kişiden dosya olarak tekrar eklemesini iste.
 
 ## Çalışma sırası
@@ -27,6 +27,7 @@ Uygun yerler: açık ya da kapalı ekran, ayna, pencere, gözlük camı, çerçe
 Yandan görünen ekranı ve bomboş duvarı kullanma, yapıştırılmış gibi durur. Yer bulamadığın fotoğrafı açılışa koymayı dene; olmuyorsa kişiye söyle.
 
 **2. Sırala.** Açılış: yüzün en net ve en canlı olduğu kare (buna yüzey gerekmez). Kapanış: en ferah kare.
+Her fotoğrafın ayını belirle: önce dosyadaki çekim tarihine bak, yoksa kişiye sor. Ay uydurma, bilinmiyorsa etiketi koyma.
 Aradakileri aylara göre diz; ay sırası güzel durmuyorsa benzer renkleri yan yana getir.
 Sırayı kişiye kısa bir liste olarak göster ("Mart'taki konser → Haziran'daki laptop ekranında") ve onayını al.
 
@@ -46,6 +47,9 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 | --- | --- |
 | `boyut` | `9:16`, `4:5` ya da `1:1` |
 | `renk` | `dogal`, `flas` (gece fotoğrafları), `acik` (gündüz, yumuşak) |
+| `baslik` | Açılıştaki yazı: `["2026", "Wrapped"]`. Kişi başka bir şey istemezse bunu koy |
+| `baslik_y` | Başlığın üstten yüzdesi (9). Yüze gelirse değiştir, 9-45 arasında kal |
+| `ay_yer` | Ay etiketinin yeri, soldan ve üstten % (`[7, 62]`). Fotoğrafın içine de yazılabilir |
 | `bpm`, `vurus` | Şarkının temposu ve kaç vuruşta bir yeni fotoğraf geldiği. 120 ve 2: saniyede bir |
 | `adim`, `adim_kare` | Geriye sıçrama sayısı (5) ve her birinin süresi (3 kare) |
 | `son_bekle` | Son fotoğrafta durulan saniye |
@@ -54,6 +58,7 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 | Fotoğraf alanı | Anlamı |
 | --- | --- |
 | `yuzey` | Dört köşe, kesilmiş karenin yüzdesi. İçerideki fotoğrafın sol üst, sağ üst, sağ alt, sol alt köşesi |
+| `ay` | Etikette yazacak ay: `"Mart"`. Yüzü ya da yüzeyi kapatıyorsa o fotoğrafa `ay_yer` ver |
 | `odak`, `yakin` | Dikey kesimin ortası (%) ve sıkılığı. Değişirse köşeleri yeniden oku |
 | `ic_odak` | Yüzeyde önceki fotoğrafın neresi görünsün. Yüzü buraya getir |
 | `kavis` | Köşe yuvarlaklığı: telefon 15-25, yuvarlak ayna ya da gözlük camı 100 |
@@ -67,6 +72,7 @@ Claude sohbetinde dosyayı indirilebilir çıktı klasörüne koy. Kişiye şark
 
 - "Taşıyor / kayık": `yuzey` köşeleri. "Yüzüm görünmüyor": `ic_odak`. "Hızlı / yavaş": `bpm` ya da `vurus`.
 - "Yapıştırma gibi": ekranda `cam`, kâğıt ve kumaşta `baski` değerini artır.
+- "Yazı yüzüme gelmiş": `baslik_y` ya da `ay_yer`.
 - "Parmağımın üstüne gelmiş": `ortu` ekle.
 
 Fotoğraflar özeldir: yalnızca kişinin verdiklerini kullan, hiçbir yere yükleme. İnternetten şarkı indirme.
