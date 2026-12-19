@@ -1,0 +1,343 @@
+"""2026 Wrapped: her fotograf bir sonraki fotografin icindeki bir yuzeyde cikar.
+
+  python wrapped.py tablo  foto1.jpg foto2.jpg --cikti tablo.jpg   numarali fotograf tablosu
+  python wrapped.py izgara plan.json 3 --cikti g.jpg               3. foto, kesilmis, %5 izgara
+  python wrapped.py yakin  plan.json 3 --cikti y.jpg               yuzeyin koseleri, buyuk
+  python wrapped.py kare   plan.json --cikti kareler.jpg           butun fotolar yan yana
+  python wrapped.py video  plan.json                               son video
+
+Kurulum: python -m pip install opencv-python-headless numpy pillow pillow-heif imageio-ffmpeg
+plan.json alanlari SKILL.md icinde.
+"""
+import argparse, json, os, shutil, subprocess, sys
+import cv2
+import numpy as np
+from PIL import Image, ImageOps
+
+BOYUT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080)}
+
+def ffmpeg_bul():
+    """Bilgisayardaki ffmpeg, yoksa imageio-ffmpeg paketinin getirdigi."""
+    yol = shutil.which("ffmpeg")
+    if yol:
+        return yol
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        sys.exit("ffmpeg yok: python -m pip install imageio-ffmpeg")
+
+
+KAT = 2  # kenarlar yumusak olsun diye 2 kat buyuk cizip kucultuyoruz
+
+
+def foto_ac(yol):
+    if yol.lower().endswith((".heic", ".heif")):
+        try:
+            import pillow_heif
+        except ImportError:
+            sys.exit("HEIC icin: pip install pillow-heif  (ya da fotografi JPG olarak ver)")
+        pillow_heif.register_heif_opener()
+    im = ImageOps.exif_transpose(Image.open(yol)).convert("RGB")
+    return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+
+
+def yaz(yol, im):
+    """cv2.imwrite Windows'ta Turkce harfli yollarda sessizce basarisiz olur."""
+    ok, veri = cv2.imencode(os.path.splitext(yol)[1] or ".jpg", im)
+    if not ok:
+        sys.exit("yazilamadi: " + yol)
+    veri.tofile(yol)
+    print(yol)
+
+
+def kes(im, oran, odak, yakin=1.0):
+    """Cerceve oranina kes. odak = kalmasi istenen nokta (%), yakin > 1 daha siki keser."""
+    h, w = im.shape[:2]
+    cw, ch = (w, w / oran) if w / h < oran else (h * oran, h)
+    cw, ch = cw / yakin, ch / yakin
+    x = min(max(odak[0] / 100 * w - cw / 2, 0), w - cw)
+    y = min(max(odak[1] / 100 * h - ch / 2, 0), h - ch)
+    return im[int(y):int(round(y + ch)), int(x):int(round(x + cw))]
+
+
+def kavis_maske(w, h, kavis):
+    """Yuvarlak koseli dikdortgen; kavis = kisa kenarin yuzdesi, 100 = tam oval."""
+    m = np.zeros((h, w), np.uint8)
+    if kavis >= 100:
+        cv2.ellipse(m, (w // 2, h // 2), (w // 2 - 1, h // 2 - 1), 0, 0, 360, 255, -1, cv2.LINE_AA)
+        return m
+    r = int(min(w, h) * kavis / 200)
+    cv2.rectangle(m, (r, 0), (w - r - 1, h - 1), 255, -1)
+    cv2.rectangle(m, (0, r), (w - 1, h - r - 1), 255, -1)
+    for x in (r, w - r - 1):
+        for y in (r, h - r - 1):
+            cv2.circle(m, (x, y), r, 255, -1, cv2.LINE_AA)
+    return m
+
+
+class Sahne:
+    def __init__(self, f, kok, oran, ilk):
+        self.ad = f["src"]
+        im = kes(foto_ac(os.path.join(kok, f["src"])), oran, f.get("odak", [50, 50]), f.get("yakin", 1.0))
+        k = 3200 / im.shape[0]
+        self.im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else im
+        self.h, self.w = self.im.shape[:2]
+        self.q = None
+        if ilk:
+            return
+        if "yuzey" not in f:
+            sys.exit(f"{self.ad}: ilk foto disinda her fotoda 'yuzey' (4 kose, %) olmali")
+        self.q = np.float32(f["yuzey"]).reshape(4, 2) * np.float32([self.w, self.h]) / 100
+        if not cv2.isContourConvex(self.q.reshape(-1, 1, 2)) or cv2.contourArea(self.q, True) < 0:
+            sys.exit(f"{self.ad}: koseler sirayla sol-ust, sag-ust, sag-alt, sol-alt olmali")
+        kenar = lambda a, b: float(np.linalg.norm(self.q[a] - self.q[b]))
+        self.qw, self.qh = (kenar(0, 1) + kenar(3, 2)) / 2, (kenar(0, 3) + kenar(1, 2)) / 2
+        self.oran = f.get("oran") or self.qw / self.qh
+        self.ic_odak = f.get("ic_odak", [50, 50])
+        self.cam, self.baski, self.kavis = f.get("cam", 0.0), f.get("baski", 0.0), f.get("kavis", 0)
+        # onde kalan seyler (parmak, sac, yaprak): bu cokgenlerin ici fotonun ustunde kalir
+        self.ortu = None
+        if f.get("ortu"):
+            self.ortu = np.zeros((self.h, self.w), np.uint8)
+            for c in f["ortu"]:
+                n = np.float32(c).reshape(-1, 2) * np.float32([self.w, self.h]) / 100
+                cv2.fillPoly(self.ortu, [np.int32(n)], 255, cv2.LINE_AA)
+            self.ortu = cv2.GaussianBlur(self.ortu, (0, 0), self.h / 1600)
+        # yuzeyin kendi isigi: cam -> yansima ustte kalir, baski -> kivrim ve golge fotoya gecer
+        g = cv2.cvtColor(self.im, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        ic = np.zeros_like(g, np.uint8)
+        cv2.fillConvexPoly(ic, np.int32(self.q), 1)
+        orta = float(np.median(g[ic > 0]))
+        self.yansima = np.clip(g - orta, 0, 1)
+        self.golge = np.clip(cv2.GaussianBlur(g, (0, 0), max(1, self.qw / 250)) / max(orta, 0.05), 0.35, 1.25)
+
+    def pencere(self, W, H):
+        """Onceki karenin yuzeye sigan parcasi (W x H icinde): x0, y0, x1, y1."""
+        w, h = (W, W / self.oran) if self.oran > W / H else (H * self.oran, H)
+        x = min(max(self.ic_odak[0] / 100 * W - w / 2, 0), W - w)
+        y = min(max(self.ic_odak[1] / 100 * H - h / 2, 0), H - h)
+        return x, y, x + w, y + h
+
+
+def kose(x0, y0, x1, y1):
+    return np.float32([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
+
+
+def ciz(sahneler, i, M, W, H):
+    """i. sahneyi (foto pikseli -> ekran donusumu M) icindeki tum fotolarla W x H olarak ciz."""
+    s = sahneler[i]
+    kaynak, K = s.im, np.eye(3)
+    # kucultmede titresim olmasin: kaynagi once yaklasik boyuta indir
+    p = cv2.perspectiveTransform(kose(0, 0, s.w, s.h)[None], M)[0]
+    olcek = np.sqrt(abs(cv2.contourArea(p)) / (s.w * s.h))
+    if olcek < 0.7:
+        k = max(olcek * 1.2, 8 / min(s.w, s.h))
+        kaynak = cv2.resize(s.im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+        K = np.diag([s.w / kaynak.shape[1], s.h / kaynak.shape[0], 1.0])
+    dis = cv2.warpPerspective(kaynak, M @ K, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+    if i == 0:
+        return dis
+    hedef = cv2.perspectiveTransform(s.q[None], M)[0]
+    x0, y0 = np.floor(hedef.min(0)).astype(int) - 2
+    x1, y1 = np.ceil(hedef.max(0)).astype(int) + 2
+    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, W), min(y1, H)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return dis
+    o = sahneler[i - 1]
+    N = cv2.getPerspectiveTransform(kose(*s.pencere(o.w, o.h)), hedef - np.float32([x0, y0]))
+    ic = ciz(sahneler, i - 1, N, x1 - x0, y1 - y0).astype(np.float32) / 255
+    mw, mh = max(8, int(s.qw)), max(8, int(s.qh))
+    olc = min(1.0, 2000 / max(mw, mh))
+    mw, mh = int(mw * olc), int(mh * olc)
+    mk = cv2.copyMakeBorder(kavis_maske(mw, mh, s.kavis), 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=0)
+    Mm = cv2.getPerspectiveTransform(kose(2, 2, mw + 2, mh + 2), hedef - np.float32([x0, y0]))
+    a = cv2.warpPerspective(mk, Mm, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR).astype(np.float32)[..., None] / 255
+    T = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.0]]) @ M
+    isik = lambda kat: cv2.warpPerspective(kat, T, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR,
+                                           borderMode=cv2.BORDER_REPLICATE)[..., None]
+    if s.ortu is not None:
+        a = a * (1 - isik(s.ortu).astype(np.float32) / 255)
+    if s.baski:
+        ic = ic * (1 + s.baski * (isik(s.golge) - 1))
+    if s.cam:
+        ic = 1 - (1 - ic) * (1 - np.clip(s.cam * isik(s.yansima), 0, 1))
+    alt = dis[y0:y1, x0:x1].astype(np.float32)
+    dis[y0:y1, x0:x1] = np.clip(alt * (1 - a) + np.clip(ic, 0, 1) * 255 * a, 0, 255).astype(np.uint8)
+    return dis
+
+
+def gorunum(sahneler, i, t, W, H):
+    """i. fotoda kamera konumu. t=0: yuzeydeki foto tam onceki karedeki yerinde, t=1: foto i tam ekran."""
+    s = sahneler[i]
+    son = np.diag([W / s.w, H / s.h, 1.0])
+    if t >= 1 or i == 0:
+        return son
+    bas = kose(*s.pencere(W, H))
+    bit = cv2.perspectiveTransform(s.q[None], son)[0]
+    r = np.sqrt(cv2.contourArea(bit) / cv2.contourArea(bas))
+    r = min(r, 0.98)
+    a = (1 - r ** t) / (1 - r)  # her adimda ayni oranda uzaklas
+    return cv2.getPerspectiveTransform(s.q, np.float32(bas * (1 - a) + bit * a))
+
+
+def renk(im, tarz, no):
+    f = im.astype(np.float32) / 255
+    h, w = f.shape[:2]
+    if tarz == "flas":
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+        d = np.sqrt(((x - w / 2) / (w * 0.75)) ** 2 + ((y - h * 0.45) / (h * 0.62)) ** 2)
+        f *= np.clip(1.16 - 0.38 * d ** 2, 0.6, 1.16)[..., None]
+        f = np.clip(f, 0, 1)
+        f = f * 0.45 + (f * f * (3 - 2 * f)) * 0.55
+        f = np.clip(f.mean(2, keepdims=True) + (f - f.mean(2, keepdims=True)) * 1.12, 0, 1)
+    elif tarz == "acik":
+        f = np.clip(f, 0, 1) ** 0.86 * 0.95 + 0.035
+        f = f.mean(2, keepdims=True) + (f - f.mean(2, keepdims=True)) * 0.94
+    kum = {"flas": 0.022, "acik": 0.01}.get(tarz, 0.008)  # hafif kum farkli fotolari ayni filme baglar
+    g = np.random.default_rng(no).normal(0, kum, (h, w, 1)).astype(np.float32)
+    return np.clip((f + g) * 255, 0, 255).astype(np.uint8)
+
+
+def kare_ciz(sahneler, i, t, W, H, tarz, no=0):
+    b = ciz(sahneler, i, gorunum(sahneler, i, t, W * KAT, H * KAT), W * KAT, H * KAT)
+    return renk(cv2.resize(b, (W, H), interpolation=cv2.INTER_AREA), tarz, no)
+
+
+def zaman(plan, n):
+    """(foto, t, kare sayisi) listesi. Her fotonun oturdugu an vurusa denk gelir."""
+    fps, adim, ak = plan.get("fps", 30), plan.get("adim", 5), plan.get("adim_kare", 3)
+    vurus = 60 / plan.get("bpm", 120) * plan.get("vurus", 2)  # iki oturma arasi, saniye
+    bekle = [f.get("bekle", 0) for f in plan["fotolar"]]
+    inis, t = [], plan.get("ilk_bekle", vurus)
+    for k in range(1, n):
+        inis.append(round(t * fps))
+        t += vurus + bekle[k]
+    if n > 1 and (inis[0] <= adim * ak or vurus * fps <= adim * ak):
+        sys.exit(f"Hareket ({adim * ak} kare) vuruslarin arasina sigmiyor: 'adim_kare' ya da 'adim' azalt")
+    cizelge, simdi = [], 0
+    for k in range(1, n):
+        # son sicrama tam vurusta oturur; oncekiler onun onune dizilir
+        ilk = inis[k - 1] - (adim - 1) * ak
+        cizelge.append((k - 1, 1.0, ilk - simdi))
+        cizelge += [(k, j / adim, ak) for j in range(1, adim)]
+        simdi = inis[k - 1]
+    cizelge.append((n - 1, 1.0, round(plan.get("son_bekle", 1.5) * fps)))
+    return fps, cizelge
+
+
+def yukle(yol):
+    with open(yol, encoding="utf-8") as f:
+        plan = json.load(f)
+    kok = os.path.dirname(os.path.abspath(yol))
+    W, H = BOYUT[plan.get("boyut", "9:16")]
+    return plan, kok, W, H
+
+
+def sahnele(plan, kok, W, H):
+    s = [Sahne(f, kok, W / H, k == 0) for k, f in enumerate(plan["fotolar"])]
+    for k, x in enumerate(s):
+        if x.h < H * 0.7:
+            print(f"UYARI {k + 1}. foto ({x.ad}): kesilince {x.w}x{x.h}, tam ekranda yumusak durur")
+        if x.q is None:
+            continue
+        if max(x.qw / x.w, x.qh / x.h) < 0.08:
+            print(f"UYARI {k + 1}. foto: yuzey cok kucuk, ilk sicramada cevresi bulanik gorunur")
+        p = x.q / [x.w, x.h]
+        if p.min() < 0 or p.max() > 1:
+            print(f"UYARI {k + 1}. foto: yuzey karenin disina tasiyor; 'odak' ile kesimi kaydir")
+    return s
+
+
+def izgara(im):
+    k = 1600 / im.shape[0]
+    im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    h, w = im.shape[:2]
+    for p in range(0, 100, 5):
+        kalin = p % 10 == 0
+        for a, b in (((w * p // 100, 0), (w * p // 100, h)), ((0, h * p // 100), (w, h * p // 100))):
+            cv2.line(im, a, b, (0, 255, 255) if kalin else (160, 160, 160), 1)
+        if kalin:
+            for yer in ((w * p // 100 + 2, 14), (2, h * p // 100 + 14)):
+                cv2.putText(im, str(p), yer, 0, 0.5, (0, 0, 0), 3)
+                cv2.putText(im, str(p), yer, 0, 0.5, (0, 255, 255), 1)
+    return im
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows konsolunda Turkce harfler
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("is_", choices=["tablo", "izgara", "yakin", "kare", "video"])
+    ap.add_argument("girdi", nargs="+")
+    ap.add_argument("--cikti")
+    a = ap.parse_args()
+
+    if a.is_ == "tablo":
+        hucre = []
+        for n, y in enumerate(a.girdi, 1):
+            im = foto_ac(y)
+            k = min(300 / im.shape[1], 400 / im.shape[0])
+            kk = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+            c = np.full((430, 310, 3), 245, np.uint8)
+            c[:kk.shape[0], :kk.shape[1]] = kk
+            cv2.putText(c, f"{n}  {im.shape[1]}x{im.shape[0]}", (4, 422), 0, 0.6, (0, 0, 0), 1, cv2.LINE_AA)
+            hucre.append(c)
+            print(n, y)
+        while len(hucre) % 5:
+            hucre.append(np.full((430, 310, 3), 245, np.uint8))
+        return yaz(a.cikti or "tablo.jpg", np.vstack([np.hstack(hucre[k:k + 5]) for k in range(0, len(hucre), 5)]))
+
+    plan, kok, W, H = yukle(a.girdi[0])
+    tarz = plan.get("renk", "dogal")
+    if a.is_ == "izgara":
+        f = plan["fotolar"][int(a.girdi[1]) - 1]
+        im = kes(foto_ac(os.path.join(kok, f["src"])), W / H, f.get("odak", [50, 50]), f.get("yakin", 1.0))
+        return yaz(a.cikti or "izgara.jpg", izgara(im))
+
+    s = sahnele(plan, kok, W, H)
+    if a.is_ == "yakin":
+        x = s[int(a.girdi[1]) - 1]
+        pay = 0.25 * max(x.qw, x.qh)
+        x0, y0 = np.maximum(x.q.min(0) - pay, 0).astype(int)
+        x1, y1 = np.minimum(x.q.max(0) + pay, [x.w, x.h]).astype(int)
+        k = 1100 / max(x1 - x0, y1 - y0)
+        ham = cv2.resize(x.im[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        dolu = ciz(s, int(a.girdi[1]) - 1, np.diag([k, k, 1.0]) @ np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.0]]),
+                   ham.shape[1], ham.shape[0])
+        cv2.polylines(ham, [np.int32((x.q - [x0, y0]) * k)], True, (0, 0, 255), 1, cv2.LINE_AA)
+        return yaz(a.cikti or "yakin.jpg", np.hstack([ham, dolu]))
+
+    if a.is_ == "kare":
+        ks = [cv2.resize(kare_ciz(s, i, 1, W, H, tarz), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA)
+              for i in range(len(s))]
+        return yaz(a.cikti or "kareler.jpg", np.hstack(ks))
+
+    fps, cizelge = zaman(plan, len(s))
+    toplam = sum(c[2] for c in cizelge)
+    cikti = a.cikti or os.path.join(kok, plan.get("cikti", "2026-wrapped.mp4"))
+    ff = subprocess.Popen([ffmpeg_bul(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                           "-r", str(fps), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
+                           "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
+                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                           "-movflags", "+faststart", cikti], stdin=subprocess.PIPE)
+    no = 0
+    for i, t, adet in cizelge:
+        im = kare_ciz(s, i, t, W, H, tarz, no).tobytes()
+        for _ in range(adet):
+            ff.stdin.write(im)
+        no += 1
+    ff.stdin.close()
+    if ff.wait():
+        sys.exit("ffmpeg hata verdi")
+    print(f"{cikti}  {toplam / fps:.2f} sn, {len(s)} foto, sessiz")
+    if plan.get("muzik"):  # yalnizca lisansli dosya; link indirmez
+        sesli = os.path.splitext(cikti)[0] + "-sesli.mp4"
+        subprocess.run([ffmpeg_bul(), "-y", "-loglevel", "error", "-i", cikti, "-ss", str(plan.get("muzik_bas", 0)), "-i",
+                        os.path.join(kok, plan["muzik"]), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+                        "-b:a", "192k", "-t", f"{toplam / fps:.3f}", sesli], check=True)
+        print(sesli)
+
+
+if __name__ == "__main__":
+    main()
