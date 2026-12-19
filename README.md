@@ -10,7 +10,7 @@
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
-Her fotoğraf bir sonrakinin içinde küçük bir kart olarak duruyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+Her fotoğraf bir sonrakinin içinde bir yere oturuyor: tabloya, pencereye, ekrana, duvara. Uygun yer yoksa küçük bir kart oluyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
 
 ## Üç versiyon var
 

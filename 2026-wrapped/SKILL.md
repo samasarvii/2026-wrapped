@@ -45,9 +45,16 @@ Fotoğraflara `"ay":"january"` gibi İngilizce ve küçük harfle yaz.
 ## Çalışma sırası
 
 **1. Tanı.** Her fotoğrafı tek tek aç. İki şeyi not et: kimin yüzü nerede, ve karede başka bir fotoğrafın durabileceği bir yer var mı.
-En kolayı **düz kart** (`kart`): önceki fotoğrafı duvar, masa, koyu kıyafet gibi sakin bir yere küçük bir fotoğraf olarak koy. Genişliği hep %18 olsun ki kamera her geçişte aynı hızda açılsın. Hiçbir yüzü ve ortadaki yazı çizgisini kapatmasın, arkasıyla aynı renkte olup kaybolmasın. Yerini değiştir: bir sağ üst, bir sol alt. Her fotoğrafta çalışır.
-Karede düz bir yüzey varsa onu da kullanabilirsin (`yuzey`): açık ya da kapalı ekran, ayna, pencere, gözlük camı, çerçeve, afiş, kitap sayfası, baskılı tişört, masadaki kâğıt.
-Yandan görünen ekranı yüzey olarak kullanma, yapıştırılmış gibi durur; orada düz kart seç.
+**Önce gerçek bir yüzey ara** (`yuzey`). Fotoğraf sahnenin parçası gibi durunca video çok daha etkileyici oluyor. Sırayla bak:
+- Duvardaki tablo ya da pano, pencere camı, ayna, parlak metal kapı, vitrin: `"cam": 0.1-0.45`. Yüz olan yerde düşük tut, parlama yüzde benek yapar.
+- Televizyon, laptop, telefon, konser sahnesindeki dev ekran: `"cam": 0.25`.
+- Düz duvar, tuğla, kapı paneli, kâğıt, baskılı kumaş: `"baski": 0.7`. Köşeleri duvarın eğimine uydur, tuğla çizgilerini takip et.
+- Küçük ama eğlenceli yerler: kulaklık, gözlük camı, arabanın koltuk başlığı.
+Yüzey kırpmada dışarıda kalıyorsa `odak` ile kesimi kaydır. Dar yüzeye ayakta duran, enine yüzeye yüzü yakın olan fotoğraf yakışır; `ic_odak` ile yüzü görünür tut.
+Köşelerin içinde önde duran kol, saç, yaprak olmasın; varsa `ortu` ekle.
+
+**Uygun yüzey yoksa düz kart** (`kart`): önceki fotoğrafı gökyüzü, duvar gibi sakin bir yere küçük bir fotoğraf olarak koy, genişliği %18. Arkasıyla aynı renkte olup kaybolmasın.
+İkisinde de hiçbir yüz kapanmasın ve ortadaki yazı içerideki yüzün üstüne gelmesin. Çok yandan görünen ekranı kullanma.
 
 **2. Sırala.** Fotoğrafları kişinin attığı sırada kullan, sırayı kendin değiştirme. Klasör verdiyse dosya adı sırasını al.
 12 ay versiyonunda ilk fotoğraf ocak, sonuncu aralıktır. Kişi ayları kendisi söylerse fotoğrafları o aylara göre diz. Diğer versiyonlarda `ay` yazma.
