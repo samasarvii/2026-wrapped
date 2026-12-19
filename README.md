@@ -1,6 +1,6 @@
 # 2026 Wrapped
 
-<a href="https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4"><img src="assets/ornek.gif" width="62%" alt="4:3 örnek: örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped, her fotoğrafın üstünde ayı yazıyor."></a>
+<a href="https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4"><img src="assets/ornek.gif" width="62%" alt="4:3 örnek: örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped yazıyor."></a>
 
 **Yatay 4:3.** [Videoyu indir](https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4)
 
@@ -10,7 +10,13 @@
 
 **Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
 
-Her fotoğraf bir sonrakinin içinde küçük bir kart olarak duruyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Boyutu, yazıyı, ay adlarını ve şarkıyı Claude sana soruyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+Her fotoğraf bir sonrakinin içinde küçük bir kart olarak duruyor. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
+
+## Üç versiyon var
+
+1. **Yatay 4:3:** 6-12 fotoğraf, ay adı yok.
+2. **Tam ekran 9:16:** 6-12 fotoğraf, ay adı yok. Fotoğrafların çoğu dikeyse bunu seç.
+3. **12 ay:** her fotoğrafta ayının adı yazar, january'den december'a. Bunun için **12 fotoğraf** gerekir. Ocaktan aralığa sırayla ekle, Claude ayları bu sıraya göre yazar.
 
 ## Kod bilmeden: Claude uygulaması
 
@@ -22,7 +28,7 @@ Her fotoğraf bir sonrakinin içinde küçük bir kart olarak duruyor. Kamera ş
 Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın.
 
 1. https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
-2. Başlamadan önce bana tek mesajda seçenekleriyle sor: video hangi boyutta olsun, üstünde ne yazsın, ay adları çıksın mı, hangi şarkıya göre kesilsin.
+2. Başlamadan önce bana tek mesajda seçenekleriyle sor: hangi versiyonu istediğimi (yatay 4:3, tam ekran 9:16 ya da 12 fotoğraflı 12 ay) ve hangi şarkıya göre kesileceğini.
 3. Fotoğraflarıma tek tek bak. Hangisinin hangisinin içinde nereye geleceğini kısa bir liste olarak yaz ve onayımı bekle.
 4. Önce kareleri yan yana göster. Beğenirsem videoyu indirebileceğim sessiz bir MP4 olarak ver.
 
@@ -60,7 +66,7 @@ Sonra Claude Code'u yeniden aç ve `/2026-wrapped` yazıp fotoğraflarının old
 
 > Tam ekran dikey olanını da ver.
 
-> Ay adlarını kaldır.
+> Ay adlarını Türkçe yaz.
 
 ## Müzik
 

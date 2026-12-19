@@ -22,25 +22,25 @@ Fotoğraflar sohbette yalnızca görüntü olarak duruyor ve dosya olarak bulunm
 
 ## Önce sor
 
-Fotoğraflara bakmadan önce şu dört soruyu **tek mesajda**, seçenekleriyle sor. Cevaplanmayanlarda ilk seçeneği kullan.
+Fotoğraflara bakmadan önce şu iki soruyu **tek mesajda**, seçenekleriyle sor. Cevaplanmayanlarda ilk seçeneği kullan.
 
-1. **Boyut?**
-   a) Yatay 4:3, klasik fotoğraf oranı: `"boyut":"4:3"`
-   b) Tam ekran dikey: `"boyut":"9:16"`
-   c) 4:3 ama siyah dikey çerçeve içinde (Story ve TikTok için): `"boyut":"4:3","cerceve":"9:16"`
-   d) Gönderi `"4:5"`, kare `"1:1"`, geniş `"16:9"`
-2. **Yazı?**
-   a) Solda "my 2026", sağda "wrapped", ince yazı: `"yazi":"yan"`
-   b) Ortada küçük daktilo yazısı: `"yazi":"kucuk"`
-   c) Açılışta büyük başlık: `"yazi":"buyuk"`
-   d) Kendi yazısı ya da hiç yazı yok (`baslik` yazma)
-3. **Ay adları yazsın mı?** a) Evet, İngilizce: her fotoğrafa `"ay":"march"` gibi küçük harfle b) Türkçe c) Hayır
-   Her fotoğrafın ayını tek tek sorma. Şöyle sor: "Fotoğrafları attığın sıraya göre aylara ayırıyorum: ilki ocak, sonuncusu aralık. Yoksa her fotoğrafın ayını sen mi söylemek istersin?" Cevap gelmezse sıraya göre ayır.
-4. **Şarkı?**
+1. **Hangi versiyon?**
+   1) **Yatay 4:3, aysız.** Solda "my 2026", sağda "wrapped". 6-12 fotoğraf: `"boyut":"4:3"`
+   2) **Tam ekran 9:16, aysız.** Aynı yazılar. 6-12 fotoğraf: `"boyut":"9:16"`
+   3) **12 ay.** Her fotoğrafta ayının adı da yazar. Tam 12 fotoğraf gerekir. Varsayılan boyut 4:3, isterse 9:16
+2. **Şarkı?**
    a) Vintage Vuitton (earfzilla): `"bpm":126.5,"vurus":3`
    b) Başka bir şarkı: adını ve biliyorsa temposunu (BPM) iste. Her fotoğraf 1,2-1,5 saniye sürecek `vurus` değerini seç
 
-Fotoğrafların çoğu dikey çekilmişse 4:3 kesimde baş ve ayak gidebilir. Bunu söyle ve 9:16 ya da 3:4 öner.
+Üçünde de `"hareket":"film","yazi":"yan","baslik":["my 2026","wrapped"]`. Kişi kendiliğinden isterse başka boyut (`3:4`, `4:5`, `1:1`, `16:9`), siyah dikey çerçeve, başka yazı tarzı ya da Türkçe ay da olur.
+Fotoğrafların çoğu dikeyse 4:3 kesimde baş ve ayak gidebilir. Bunu söyle ve 9:16 öner.
+
+### 12 ay versiyonu
+
+Her fotoğrafın ayını tek tek sorma. Şöyle sor: "Fotoğrafları attığın sıraya göre aylara ayırıyorum: ilki ocak, sonuncusu aralık. Yoksa her fotoğrafın ayını sen mi söylemek istersin?" Cevap gelmezse sıraya göre ayır.
+Fotoğraflara `"ay":"january"` gibi İngilizce ve küçük harfle yaz.
+12'den az fotoğraf varsa bu videoyu yapma, ay atlama ve aynı fotoğrafı iki kez kullanma. Kaç fotoğraf eksik olduğunu söyle: "Bu versiyon için 12 fotoğraf lazım, 3 tane eksik. Hangi aylar eksikse onları at, ya da elindekilerle aysız versiyonu yapayım."
+12'den fazla fotoğraf varsa hangilerinin çıkacağını kişiye sor.
 
 ## Çalışma sırası
 
@@ -50,9 +50,8 @@ Karede düz bir yüzey varsa onu da kullanabilirsin (`yuzey`): açık ya da kapa
 Yandan görünen ekranı yüzey olarak kullanma, yapıştırılmış gibi durur; orada düz kart seç.
 
 **2. Sırala.** Fotoğrafları kişinin attığı sırada kullan, sırayı kendin değiştirme. Klasör verdiyse dosya adı sırasını al.
-Ayları bu sıraya yay: ilk fotoğraf ocak, sonuncu aralık, aradakiler eşit aralıkla (6 fotoğraf: 1, 3, 5, 8, 10, 12. ay; 9 fotoğraf: 1, 2, 4, 5, 6, 8, 9, 11, 12. ay; 12 fotoğraf: her aya bir tane).
-Kişi ayları kendisi söylerse onunkileri yaz ve fotoğrafları o aylara göre diz.
-Sırayı kişiye kısa bir liste olarak göster ("1. ocak: kafe, 2. mart: konser") ve onayını al; ay yanlışsa söylesin, düzelt.
+12 ay versiyonunda ilk fotoğraf ocak, sonuncu aralıktır. Kişi ayları kendisi söylerse fotoğrafları o aylara göre diz. Diğer versiyonlarda `ay` yazma.
+Sırayı kişiye kısa bir liste olarak göster ("1. ocak: kafe, 2. şubat: konser") ve onayını al; ay yanlışsa söylesin, düzelt.
 
 **3. Yerleri işaretle.** `plan.json` yaz. Kart için merkezi ve genişliği, yüzey için dört köşeyi ver. `izgara` çıktısından dört köşeyi oku, `yakin` ile bak: solda çizdiğin çerçeve, sağda sonuç.
 Fotoğraf yüzeyden taşmayana kadar düzelt. Çoğu yüzey iki üç deneme ister, atlama.
