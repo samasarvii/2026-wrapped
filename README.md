@@ -2,13 +2,35 @@
 
 <a href="https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4"><img src="assets/ornek.gif" width="62%" alt="4:3 örnek: örgü sahneler sırayla birbirinin içinden çıkıyor, solda my 2026, sağda wrapped yazıyor."></a>
 
+**Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
+
+## Promptu kopyala
+
+Claude'da yeni bir sohbet aç, fotoğraflarını yılın sırasıyla ekle, bunu yapıştır. Kutunun sağ üstündeki düğme hepsini kopyalar.
+
+```
+Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın. Aralarında video varsa canlı oynasın.
+
+https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
+
+Versiyon: yatay 4:3. Önceki fotoğraf, yeni fotoğraftaki gerçek bir yere otursun: duvara, tabloya, kapıya, pencereye, ekrana. Orada gerçekten duruyormuş gibi görünsün, önünde kolum ya da bir lamba varsa arkasında kalsın. Havada duran düz kare koyma, kenarlara bulanık bant ekleme.
+
+Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
+
+Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
+```
+
+Takılırsan adımlar [aşağıda](#kod-bilmeden-claude-uygulaması).
+
+## Örnek videolar
+
 **Yatay 4:3.** [Videoyu indir](https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-4x3.mp4)
 
 **İstersen böyle, tam ekran 9:16:** [Videoyu indir](https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-9x16.mp4)
 
 <a href="https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-9x16.mp4"><img src="assets/ornek-dikey.gif" width="36%" alt="9:16 örnek: kupa fotoğrafı daktilodaki kâğıtta, o laptop ekranında, o da telefon ekranında duruyor."></a>
 
-**Yılından 6-12 fotoğraf seç, Claude onları birbirinin içinden çıkan bir videoya çevirsin.**
+## Nasıl görünüyor?
 
 Her fotoğraf bir sonrakinin içinde bir yere oturuyor: tabloya, pencereye, ekrana, duvara. Kamera şarkının ritmiyle geriye açılıyor, yılın tek videoda akıyor. Fotoğrafların kendi fotoğrafların, yapay zekâ görsel üretmiyor.
 
@@ -24,19 +46,7 @@ Fotoğrafların arasına **1-2 kısa video** da koyabilirsin: konser, deniz, do�
 
 1. Claude'da kod çalıştırma özelliği açık olsun (Ayarlar içinde, yetenekler bölümünde).
 2. Yeni bir sohbet aç, 6-12 fotoğrafını **dosya olarak** ekle.
-3. Bunu yapıştır:
-
-```
-Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın. Aralarında video varsa canlı oynasın.
-
-https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
-
-Versiyon: yatay 4:3. Önceki fotoğraf, yeni fotoğraftaki gerçek bir yere otursun: duvara, tabloya, kapıya, pencereye, ekrana. Orada gerçekten duruyormuş gibi görünsün, önünde kolum ya da bir lamba varsa arkasında kalsın. Havada duran düz kare koyma, kenarlara bulanık bant ekleme.
-
-Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
-
-Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
-```
+3. Yukarıdaki [promptu](#promptu-kopyala) yapıştır ve gönder.
 
 Claude soru sormadan videoyu verir. Ay adları çıksın istiyorsan ocaktan aralığa sırayla 12 fotoğraf ekle. Başka boyut istersen "yatay 4:3" yerine "tam ekran 9:16" ya da "fotoğrafın tamamı görünsün" yaz.
 
