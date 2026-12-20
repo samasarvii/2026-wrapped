@@ -42,7 +42,9 @@ button,.dugme{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;bord
 .kopya .yesil,.kopya.oldu .sari{visibility:hidden}.kopya.oldu .yesil{visibility:visible}
 .kopya span{position:absolute;inset:60.5% 5% 4.5%;display:grid;place-content:center;font-size:clamp(23px,7.4vw,34px);line-height:1.05;letter-spacing:-.025em}
 .flama span{inset:60% 13% 14% 25%;font-size:clamp(17px,5.4vw,25px)}
-.kopya.oldu{color:#fff}.kopya.uzun span{font-size:17px}
+.kopya.oldu{color:#fff;animation:zipla .55s ease-out}
+@keyframes zipla{0%{transform:scale(.95)}35%{transform:translateY(-14px) rotate(-1.5deg)}65%{transform:translateY(0) rotate(1deg)}82%{transform:translateY(-4px)}100%{transform:none}}
+.kopya.uzun span{font-size:17px}
 @media(hover:hover){.kopya:hover{transform:translateY(-4px) rotate(-.8deg)}}
 .kopya:active{transform:scale(.95)}
 .alan{position:relative;z-index:1;margin-top:-76px}
@@ -65,7 +67,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .adim{padding:38px}.adim ol{grid-template-columns:repeat(3,1fr);gap:28px}.claude{width:260px}
 .ipucu{grid-template-columns:repeat(3,1fr);gap:36px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya,.kopya.oldu{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -80,7 +82,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <label><input type="radio" name="boyut" id="b-dikey" value="dikey">Tam ekran 9:16</label>
   </div>
   <div class="sahne yatay" id="sahne"><video id="video" src="yatay.mp4" poster="yatay.jpg" autoplay muted loop playsinline aria-label="Örnek video: örgü sahneler birbirinin içinden çıkıyor"></video></div>
-  <div class="alan"><button class="kopya" id="kopya-ust" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="567"><img class="yesil" src="tabela-oldu.webp" alt="" width="1000" height="567"><span>Promptu kopyala</span></button></div>
+  <div class="alan"><button class="kopya" id="kopya-ust" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="567"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="567"><span>Promptu kopyala</span></button></div>
 </section>
 
 <section class="adim">
@@ -104,7 +106,7 @@ Versiyon: <span id="boyut">yatay 4:3</span>. Önceki fotoğraf, yeni fotoğrafta
 Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
 
 Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.</pre>
-  <button class="kopya flama" id="kopya-alt" type="button"><img class="sari" src="flama.webp" alt="" width="1000" height="557"><img class="yesil" src="flama-oldu.webp" alt="" width="1000" height="557"><span>Promptu kopyala</span></button>
+  <button class="kopya flama" id="kopya-alt" type="button"><img class="sari" src="flama.webp" alt="" width="1000" height="557"><img class="yesil" src="flama-sevincli.webp" alt="" width="1000" height="557"><span>Promptu kopyala</span></button>
 </section>
 
 <section class="ipucu">
