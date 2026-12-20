@@ -37,17 +37,21 @@ button,.dugme{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;bord
 .sec input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .sec label:has(:checked){background:var(--krem);color:var(--bordo)}
 .sec label:has(:focus-visible){outline:3px solid var(--altin)}
-.kopya{background:var(--altin);color:#2b0009;width:100%}
-.kopya.oldu{background:var(--zeytin);color:#fff}
-.not{font-size:15px;opacity:.9}
+.kopya{position:relative;background:none;padding:0;margin-inline:auto;width:100%;max-width:470px;border-radius:24px;color:#3d0010;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 7px 7px #1d000899)}
+.kopya img{display:block;width:100%;height:auto;grid-area:1/1;pointer-events:none}
+.kopya .yesil,.kopya.oldu .sari{visibility:hidden}.kopya.oldu .yesil{visibility:visible}
+.kopya span{position:absolute;inset:60.5% 5% 4.5%;display:grid;place-content:center;font-size:clamp(23px,7.4vw,34px);line-height:1.05;letter-spacing:-.025em}
+.flama span{inset:60% 13% 14% 25%;font-size:clamp(17px,5.4vw,25px)}
+.kopya.oldu{color:#fff}.kopya.uzun span{font-size:17px}
+@media(hover:hover){.kopya:hover{transform:translateY(-4px) rotate(-.8deg)}}
+.kopya:active{transform:scale(.95)}
+.alan{position:relative;z-index:1;margin-top:-76px}
 .adim{background:var(--krem);color:#2b0009;border-radius:24px;padding:26px 22px;position:relative}
 .adim ol{padding:0;margin-top:18px;list-style:none;counter-reset:a;display:grid;gap:18px}
 .adim li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:12px}
 .adim li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:var(--bordo);color:#fff;font-weight:800;display:grid;place-items:center}
 .adim b{display:block}
-.adim h2{padding-right:92px}
 .adim a{color:var(--bordo)}
-.robot{position:absolute;right:14px;top:-26px;width:80px}
 .claude{background:var(--bordo);color:#fff!important;margin-top:22px}
 .metin{padding-block:44px;display:grid;gap:16px}
 pre{margin:0;background:#26000ad9;border-radius:20px;padding:22px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Archivo,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
@@ -57,12 +61,11 @@ footer{padding-block:24px 40px;border-top:1px solid #ffffff30;display:flex;flex-
 footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:860px){
 .ust{grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:52px;align-items:start;padding-block:56px 76px}
-.giris{grid-row:2}.sec{grid-row:3}.alan{grid-row:4}.sahne{grid-column:2;grid-row:1/6}
-.adim{padding:38px}.adim ol{grid-template-columns:repeat(3,1fr);gap:28px}.robot{width:104px;right:34px;top:-72px}.claude{width:260px}
+.giris{grid-row:2}.sec{grid-row:3}.alan{grid-row:4;margin-top:0}.sahne{grid-column:2;grid-row:1/6;align-self:center}
+.adim{padding:38px}.adim ol{grid-template-columns:repeat(3,1fr);gap:28px}.claude{width:260px}
 .ipucu{grid-template-columns:repeat(3,1fr);gap:36px}
-.metin .kopya{width:320px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya{transition:none}}
 </style>
 </head>
 <body>
@@ -72,16 +75,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <h1>2026 Wrapped</h1>
     <p>Promptu kopyala, fotoğraflarınla birlikte Claude'a yapıştır, videon gelsin.</p>
   </div>
-  <div class="sahne yatay" id="sahne"><video id="video" src="yatay.mp4" poster="yatay.jpg" autoplay muted loop playsinline aria-label="Örnek video: örgü sahneler birbirinin içinden çıkıyor"></video></div>
   <div class="sec" role="radiogroup" aria-label="Videonun boyutu">
     <label><input type="radio" name="boyut" id="b-yatay" value="yatay" checked>Yatay 4:3</label>
     <label><input type="radio" name="boyut" id="b-dikey" value="dikey">Tam ekran 9:16</label>
   </div>
-  <div class="alan"><button class="kopya" id="kopya-ust" type="button">Promptu kopyala</button></div>
+  <div class="sahne yatay" id="sahne"><video id="video" src="yatay.mp4" poster="yatay.jpg" autoplay muted loop playsinline aria-label="Örnek video: örgü sahneler birbirinin içinden çıkıyor"></video></div>
+  <div class="alan"><button class="kopya" id="kopya-ust" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="567"><img class="yesil" src="tabela-oldu.webp" alt="" width="1000" height="567"><span>Promptu kopyala</span></button></div>
 </section>
 
 <section class="adim">
-  <img class="robot" src="robot.webp" alt="" width="277" height="420" style="height:auto">
   <h2>Kopyaladın, şimdi</h2>
   <ol>
     <li><div><b>Fotoğraflarını ekle</b>Claude'da yeni sohbet aç, 6-12 fotoğrafını yılın sırasıyla ekle. Ay adları yazsın istiyorsan tam 12 tane.</div></li>
@@ -102,7 +104,7 @@ Versiyon: <span id="boyut">yatay 4:3</span>. Önceki fotoğraf, yeni fotoğrafta
 Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
 
 Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.</pre>
-  <button class="kopya" id="kopya-alt" type="button">Promptu kopyala</button>
+  <button class="kopya flama" id="kopya-alt" type="button"><img class="sari" src="flama.webp" alt="" width="1000" height="557"><img class="yesil" src="flama-oldu.webp" alt="" width="1000" height="557"><span>Promptu kopyala</span></button>
 </section>
 
 <section class="ipucu">
@@ -117,9 +119,10 @@ Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel �
 {
 const $=id=>document.getElementById(id), v=$('video'), pre=$('prompt');
 const dugmeler=[$('kopya-ust'),$('kopya-alt')];
+const yaz=(b,m)=>b.querySelector('span').textContent=m;
 const oynat=()=>{const p=v.play();if(p)p.catch(()=>{})};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
-const sifirla=()=>dugmeler.forEach(b=>{b.classList.remove('oldu');b.textContent='Promptu kopyala'});
+const sifirla=()=>dugmeler.forEach(b=>{b.classList.remove('oldu','uzun');yaz(b,'Promptu kopyala')});
 const uygula=b=>{
   $('boyut').textContent=b==='dikey'?'tam ekran 9:16':'yatay 4:3';
   $('sahne').className='sahne '+b;
@@ -141,13 +144,13 @@ const kopyala=async()=>{
   try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=eski(t)}
   clearTimeout(zaman);
   if(ok){
-    dugmeler.forEach(b=>{b.classList.add('oldu');b.textContent='Kopyalandı ✓'});
+    dugmeler.forEach(b=>{b.classList.add('oldu');yaz(b,'Kopyalandı ✓')});
     $('durum').textContent='Prompt kopyalandı';
     zaman=setTimeout(sifirla,4000);
   }else{
     const s=getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
     pre.scrollIntoView({block:'start'});
-    dugmeler.forEach(b=>b.textContent='Metni seçtim, Kopyala\'ya bas');
+    dugmeler.forEach(b=>{b.classList.add('uzun');yaz(b,'Metni seçtim, Kopyala\'ya bas')});
   }
 };
 dugmeler.forEach(b=>b.addEventListener('click',kopyala));
