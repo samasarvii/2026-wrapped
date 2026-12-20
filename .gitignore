@@ -1,3 +1,4 @@
 __pycache__/
 *.mp4
 !assets/*.mp4
+!docs/*.mp4
