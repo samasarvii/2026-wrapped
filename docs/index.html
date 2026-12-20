@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 Wrapped promptu</title>
+<meta name="description" content="Promptu kopyala, Claude'a fotoğraflarınla birlikte yapıştır, 2026 Wrapped videon gelsin.">
+<meta property="og:title" content="2026 Wrapped promptu">
+<meta property="og:description" content="Promptu kopyala, Claude'a fotoğraflarınla birlikte yapıştır.">
+<meta property="og:image" content="https://samasarvii.github.io/2026-wrapped/paylas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3d0010">
+<link rel="icon" href="robot.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bordo:#640017;--zeytin:#4b5a17;--altin:#e3b85c;--krem:#fff8ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#3d0010;color:var(--krem);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(kadife.jpg) center/cover}
+main,footer{max-width:1120px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+h1,h2,p,ol{margin:0}
+h1{font-size:clamp(38px,11vw,76px);line-height:1;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+a{color:var(--altin);text-underline-offset:3px}
+button,.dugme{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:60px;padding:16px 22px;text-align:center;text-decoration:none;display:grid;place-content:center}
+:focus-visible{outline:3px solid var(--altin);outline-offset:3px}
+.ust{display:grid;gap:16px;padding-block:22px 40px}
+.giris{display:grid;gap:8px}
+.sahne{aspect-ratio:4/3;position:relative}
+.sahne video{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.sahne.yatay video{width:100%;aspect-ratio:4/3;border-radius:18px}
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#26000aa8;border-radius:16px;padding:6px}
+.sec label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:11px;font-weight:600;cursor:pointer;text-align:center}
+.sec input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sec label:has(:checked){background:var(--krem);color:var(--bordo)}
+.sec label:has(:focus-visible){outline:3px solid var(--altin)}
+.kopya{background:var(--altin);color:#2b0009;width:100%}
+.kopya.oldu{background:var(--zeytin);color:#fff}
+.not{font-size:15px;opacity:.9}
+.adim{background:var(--krem);color:#2b0009;border-radius:24px;padding:26px 22px;position:relative}
+.adim ol{padding:0;margin-top:18px;list-style:none;counter-reset:a;display:grid;gap:18px}
+.adim li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.adim li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:var(--bordo);color:#fff;font-weight:800;display:grid;place-items:center}
+.adim b{display:block}
+.adim h2{padding-right:92px}
+.adim a{color:var(--bordo)}
+.robot{position:absolute;right:14px;top:-26px;width:80px}
+.claude{background:var(--bordo);color:#fff!important;margin-top:22px}
+.metin{padding-block:44px;display:grid;gap:16px}
+pre{margin:0;background:#26000ad9;border-radius:20px;padding:22px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Archivo,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+.ipucu{display:grid;gap:22px;padding-bottom:44px}
+.ipucu h2{font-size:22px;margin-bottom:6px}
+footer{padding-block:24px 40px;border-top:1px solid #ffffff30;display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:860px){
+.ust{grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:52px;align-items:start;padding-block:56px 76px}
+.giris{grid-row:2}.sec{grid-row:3}.alan{grid-row:4}.sahne{grid-column:2;grid-row:1/6}
+.adim{padding:38px}.adim ol{grid-template-columns:repeat(3,1fr);gap:28px}.robot{width:104px;right:34px;top:-72px}.claude{width:260px}
+.ipucu{grid-template-columns:repeat(3,1fr);gap:36px}
+.metin .kopya{width:320px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="ust">
+  <div class="giris">
+    <h1>2026 Wrapped</h1>
+    <p>Promptu kopyala, fotoğraflarınla birlikte Claude'a yapıştır, videon gelsin.</p>
+  </div>
+  <div class="sahne yatay" id="sahne"><video id="video" src="yatay.mp4" poster="yatay.jpg" autoplay muted loop playsinline aria-label="Örnek video: örgü sahneler birbirinin içinden çıkıyor"></video></div>
+  <div class="sec" role="radiogroup" aria-label="Videonun boyutu">
+    <label><input type="radio" name="boyut" id="b-yatay" value="yatay" checked>Yatay 4:3</label>
+    <label><input type="radio" name="boyut" id="b-dikey" value="dikey">Tam ekran 9:16</label>
+  </div>
+  <div class="alan"><button class="kopya" id="kopya-ust" type="button">Promptu kopyala</button></div>
+</section>
+
+<section class="adim">
+  <img class="robot" src="robot.webp" alt="" width="277" height="420" style="height:auto">
+  <h2>Kopyaladın, şimdi</h2>
+  <ol>
+    <li><div><b>Fotoğraflarını ekle</b>Claude'da yeni sohbet aç, 6-12 fotoğrafını yılın sırasıyla ekle. Ay adları yazsın istiyorsan tam 12 tane.</div></li>
+    <li><div><b>Promptu yapıştır</b>Gönder ve bekle. Claude soru sormadan videoyu hazırlar.</div></li>
+    <li><div><b>Şarkını ekle</b>Video sessiz gelir. Paylaşırken Instagram'da Vintage Vuitton'u seç, geçişler ona göre ayarlı.</div></li>
+  </ol>
+  <a class="dugme claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude'u aç</a>
+</section>
+
+<section class="metin">
+  <h2>Promptun tamamı</h2>
+  <pre id="prompt">Ekteki fotoğraflarımdan 2026 Wrapped videomu yap. Her fotoğraf bir sonraki fotoğrafın içinden çıksın. Aralarında video varsa canlı oynasın.
+
+https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-wrapped/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
+
+Versiyon: <span id="boyut">yatay 4:3</span>. Önceki fotoğraf, yeni fotoğraftaki gerçek bir yere otursun: duvara, tabloya, kapıya, pencereye, ekrana. Orada gerçekten duruyormuş gibi görünsün, önünde kolum ya da bir lamba varsa arkasında kalsın. Havada duran düz kare koyma, kenarlara bulanık bant ekleme.
+
+Fotoğrafları yılın sırasıyla attım: 12 taneyse ocaktan aralığa ay adlarını yaz, 12 değilse ay yazmadan yap. Bana soru sorma, onay bekleme. Yerleşime sen karar ver, kareleri kendin kontrol et ve videoyu indirebileceğim sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
+
+Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.</pre>
+  <button class="kopya" id="kopya-alt" type="button">Promptu kopyala</button>
+</section>
+
+<section class="ipucu">
+  <div><h2>Güzel duran fotoğraflar</h2><p>Arkanda ekran, ayna, tablo, pencere, kapı ya da düz duvar görünenler. Önceki fotoğraf oraya yerleşiyor.</p></div>
+  <div><h2>Claude repoyu indiremezse</h2><p><a href="https://github.com/samasarvii/2026-wrapped/raw/main/2026-wrapped.zip">Zip dosyasını indir</a> ve sohbete ekle. Claude ayarlarında kod çalıştırma da açık olsun.</p></div>
+  <div><h2>Beğenmediğin yer olursa</h2><p>Düz cümleyle söyle: "3. fotoğraf ekrandan taşıyor" ya da "daha hızlı geçsin".</p></div>
+</section>
+</main>
+<footer><a href="https://www.instagram.com/tech.ai.stuff/">Instagram: @tech.ai.stuff</a><a href="https://github.com/samasarvii/2026-wrapped">GitHub'da aç</a></footer>
+<div id="durum" role="status" style="position:absolute;left:-9999px"></div>
+<script>
+{
+const $=id=>document.getElementById(id), v=$('video'), pre=$('prompt');
+const dugmeler=[$('kopya-ust'),$('kopya-alt')];
+const oynat=()=>{const p=v.play();if(p)p.catch(()=>{})};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+const sifirla=()=>dugmeler.forEach(b=>{b.classList.remove('oldu');b.textContent='Promptu kopyala'});
+const uygula=b=>{
+  $('boyut').textContent=b==='dikey'?'tam ekran 9:16':'yatay 4:3';
+  $('sahne').className='sahne '+b;
+  v.poster=b+'.jpg';v.src=b+'.mp4';if(!v.controls)oynat();
+  sifirla();
+};
+document.querySelectorAll('[name=boyut]').forEach(r=>r.addEventListener('change',()=>uygula(r.value)));
+if($('b-dikey').checked)uygula('dikey');
+const eski=t=>{
+  const a=document.createElement('textarea');
+  a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.append(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  a.remove();return ok;
+};
+let zaman;
+const kopyala=async()=>{
+  const t=pre.textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=eski(t)}
+  clearTimeout(zaman);
+  if(ok){
+    dugmeler.forEach(b=>{b.classList.add('oldu');b.textContent='Kopyalandı ✓'});
+    $('durum').textContent='Prompt kopyalandı';
+    zaman=setTimeout(sifirla,4000);
+  }else{
+    const s=getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
+    pre.scrollIntoView({block:'start'});
+    dugmeler.forEach(b=>b.textContent='Metni seçtim, Kopyala\'ya bas');
+  }
+};
+dugmeler.forEach(b=>b.addEventListener('click',kopyala));
+}
+</script>
+</body>
+</html>

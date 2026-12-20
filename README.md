@@ -6,6 +6,8 @@
 
 ## Promptu kopyala
 
+**Tek dokunuşla kopyalamak için: [samasarvii.github.io/2026-wrapped](https://samasarvii.github.io/2026-wrapped/)**
+
 Claude'da yeni bir sohbet aç, fotoğraflarını yılın sırasıyla ekle, bunu yapıştır. Kutunun sağ üstündeki düğme hepsini kopyalar.
 
 ```
