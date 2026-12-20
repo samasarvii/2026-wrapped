@@ -25,7 +25,7 @@ h1,h2,p,ol{margin:0}
 h1{font-size:clamp(38px,11vw,76px);line-height:1;font-weight:800;letter-spacing:-.035em}
 h2{font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
 a{color:var(--altin);text-underline-offset:3px}
-button,.dugme{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:60px;padding:16px 22px;text-align:center;text-decoration:none;display:grid;place-content:center}
+button{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:60px;padding:16px 22px;text-align:center;text-decoration:none;display:grid;place-content:center}
 :focus-visible{outline:3px solid var(--altin);outline-offset:3px}
 .ust{display:grid;gap:16px;padding-block:22px 40px}
 .giris{display:grid;gap:8px}
@@ -54,7 +54,11 @@ button,.dugme{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;bord
 .adim li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:var(--bordo);color:#fff;font-weight:800;display:grid;place-items:center}
 .adim b{display:block}
 .adim a{color:var(--bordo)}
-.claude{background:var(--bordo);color:#fff!important;margin-top:22px}
+.adim .claude{position:relative;display:block;max-width:430px;margin:24px auto 0;color:#2b0009;text-decoration:none;border-radius:20px;transition:transform .16s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 6px #3d001055)}
+.claude img{display:block;width:100%;height:auto}
+.claude span{position:absolute;inset:40.1% 32.5% 20.6% 6%;display:grid;place-content:center;font-weight:800;font-size:clamp(21px,6.7vw,32px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+@media(hover:hover){.claude:hover{transform:translateY(-4px) rotate(.8deg)}}
+.claude:active{transform:scale(.95)}
 .metin{padding-block:44px;display:grid;gap:16px}
 pre{margin:0;background:#26000ad9;border-radius:20px;padding:22px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Archivo,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
 .ipucu{display:grid;gap:22px;padding-bottom:44px}
@@ -64,10 +68,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:860px){
 .ust{grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:52px;align-items:start;padding-block:56px 76px}
 .giris{grid-row:2}.sec{grid-row:3}.alan{grid-row:4;margin-top:0}.sahne{grid-column:2;grid-row:1/6;align-self:center}
-.adim{padding:38px}.adim ol{grid-template-columns:repeat(3,1fr);gap:28px}.claude{width:260px}
+.adim{padding:38px}.adim ol{grid-template-columns:repeat(3,1fr);gap:28px}
 .ipucu{grid-template-columns:repeat(3,1fr);gap:36px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya,.kopya.oldu{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya,.kopya.oldu,.adim .claude{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -92,7 +96,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <li><div><b>Promptu yapıştır</b>Gönder ve bekle. Claude soru sormadan videoyu hazırlar.</div></li>
     <li><div><b>Şarkını ekle</b>Video sessiz gelir. Paylaşırken Instagram'da Vintage Vuitton'u seç, geçişler ona göre ayarlı.</div></li>
   </ol>
-  <a class="dugme claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude'u aç</a>
+  <a class="claude" href="https://claude.ai/new" target="_blank" rel="noopener"><img src="laptop.webp" alt="" width="1000" height="553"><span>Claude'u aç</span></a>
 </section>
 
 <section class="metin">
