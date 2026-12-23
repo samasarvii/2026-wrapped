@@ -1,0 +1,12 @@
+{
+ "cikti": "ornek.mp4",
+ "baslik": ["my year", "2026", "wrapped"],
+ "kutular": [
+  {"ad": "january - february", "kisa": "jan - feb", "fotolar": ["02.jpg", "03.jpg", "01.jpg"]},
+  {"ad": "march - april", "kisa": "mar - apr", "fotolar": ["04.jpg", "05.jpg", "06.jpg"]},
+  {"ad": "may - june", "kisa": "may - june", "fotolar": ["07.jpg", "08.jpg", "09.jpg"]},
+  {"ad": "july - august", "kisa": "july - aug", "fotolar": ["10.jpg", "11.jpg", "12.jpg"]},
+  {"ad": "september - october", "kisa": "sept - oct", "fotolar": ["15.jpg", "14.jpg", "13.jpg"]},
+  {"ad": "november - december", "kisa": "nov - dec", "fotolar": ["16.jpg", {"src": "17.jpg", "odak": [50, 30]}, "18.jpg"]}
+ ]
+}

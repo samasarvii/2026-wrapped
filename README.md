@@ -6,6 +6,8 @@
 
 ## Promptu kopyala
 
+Bu, iç içe açılan versiyonun promptu. Altı kutulu olan [aşağıda](#yeni-6-kutulu-versiyon).
+
 **Tek dokunuşla kopyalamak için: [samasarvii.github.io/2026-wrapped](https://samasarvii.github.io/2026-wrapped/)**
 
 Claude'da yeni bir sohbet aç, fotoğraflarını yılın sırasıyla ekle, bunu yapıştır. Kutunun sağ üstündeki düğme hepsini kopyalar.
@@ -23,6 +25,30 @@ Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel �
 ```
 
 Takılırsan adımlar [aşağıda](#kod-bilmeden-claude-uygulaması).
+
+## Yeni: 6 kutulu versiyon
+
+<a href="https://github.com/samasarvii/2026-wrapped/raw/main/assets/ornek-kutular.mp4"><img src="assets/ornek-kutular.gif" width="36%" alt="Örgü sahneler hızla akıyor, küçülüyor ve ocak-şubattan kasım-aralığa altı kutuya yerleşiyor."></a>
+
+Fotoğrafların hızla akıyor, küçülüyor ve ikişer aylık altı kutuya yerleşiyor. Her kutuda bir fotoğrafın kalıyor. Dikey 9:16, yaklaşık 10 saniye, sessiz.
+
+**Tek dokunuşla kopyalamak için: [samasarvii.github.io/2026-wrapped/kutular](https://samasarvii.github.io/2026-wrapped/kutular/)**
+
+Claude'da yeni bir sohbet aç, yılın sırasıyla **18 fotoğraf** ekle (her iki ay için 3 tane, daha azı da olur), bunu yapıştır:
+
+```
+Ekteki fotoğraflarımdan 6 kutulu yıl özeti videomu yap. Fotoğraflar hızla aksın, küçülsün ve ocak-şubattan kasım-aralığa altı kutuya yerleşsin.
+
+https://github.com/samasarvii/2026-wrapped reposunu indir, içindeki 2026-kutular/SKILL.md dosyasını oku ve adımlarını uygula. Gereken her şeyi kendin kur. Repoyu indiremezsen bana söyle, zip dosyasını ben ekleyeyim; videoyu başka yöntemle yapma.
+
+Fotoğrafları yılın sırasıyla attım. Çekim tarihi görünenleri kendi ayına koy, görünmeyenleri attığım sıraya göre böl. Her kutuda en güzel, en net fotoğrafım kalsın. Yüzüm kesilmesin.
+
+Bana soru sorma, onay bekleme. Kareleri kendin kontrol et ve videoyu indirebileceğim dikey, sessiz bir MP4 olarak ver. Beğenmediğim yer olursa ben söylerim.
+
+Yalnızca benim fotoğraflarımı kullan, yüzümü değiştirme, yeni görsel üretme. Benimle Türkçe ve sade konuş.
+```
+
+Claude repoyu indiremezse [2026-kutular.zip dosyasını](https://github.com/samasarvii/2026-wrapped/raw/main/2026-kutular.zip) sohbete ekle. Claude Code kullanıyorsan `2026-kutular` klasörünü `~/.claude/skills/` içine kopyala, sonra `/2026-kutular` yaz.
 
 ## Örnek videolar
 
